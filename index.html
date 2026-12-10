@@ -258,6 +258,85 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; }
     }
+    /* ===== Kraft palette (from reference): cream surfaces, kraft accent, black text ===== */
+    :root {
+      --accent: #a77d50;
+      --accent-hover: #8f6a42;
+      --accent-soft: rgba(167, 125, 80, 0.18);
+      --bg-app: #f3efe6;
+      --bg-surface: #fbf9f4;
+      --bg-subtle: #efe9dc;
+      --text-main: #1c1c1c;
+      --text-muted: #1c1c1c;
+      --border-color: #e2d9c6;
+    }
+    html:not(.dark):not(.light-theme) body { background: #f3efe6 !important; color: #1c1c1c !important; }
+    .surface {
+      background-color: #fbf9f4 !important;
+      border: 1px solid #e2d9c6 !important;
+      color: #1c1c1c !important;
+    }
+    .surface:hover { border-color: #cfc3a8 !important; }
+    .subtle-bg, input[type="number"], select {
+      background-color: #efe9dc !important;
+      border: 1px solid #e2d9c6 !important;
+      color: #1c1c1c !important;
+    }
+    input[type="number"]:focus, select:focus {
+      background-color: #fbf9f4 !important;
+      border-color: #a77d50 !important;
+    }
+    .accent-bg {
+      background: #a77d50 !important;
+      color: #ffffff !important;
+    }
+    .accent-bg:hover { background: #8f6a42 !important; }
+    .accent-text { color: #a77d50 !important; }
+    .nav-btn.active { background-color: rgba(167, 125, 80, 0.18) !important; color: #1c1c1c !important; }
+    header.lg\:hidden, aside {
+      background-color: #f3efe6 !important;
+      border-color: #e2d9c6 !important;
+      color: #1c1c1c !important;
+    }
+    html:not(.dark):not(.light-theme) :is(header, aside, main, section, h1, h2, h3, h4, p, span, label, li, td, th) {
+      color: #1c1c1c;
+    }
+    .text-white, .accent-bg, .accent-bg * { color: #ffffff !important; }
+    ::selection { background: rgba(167, 125, 80, 0.3); color: #000; }
+
+    /* ===== Theme guard: white and dark modes keep their own colors ===== */
+    html.dark body, html.light-theme body {
+      background: var(--bg-app) !important;
+      background-image: none !important;
+      color: var(--text-main) !important;
+    }
+    html.dark .surface, html.light-theme .surface {
+      background-color: var(--bg-surface) !important;
+      border: 1px solid var(--border-color) !important;
+      color: var(--text-main) !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    html.dark .subtle-bg, html.light-theme .subtle-bg,
+    html.dark input[type="number"], html.light-theme input[type="number"],
+    html.dark select, html.light-theme select {
+      background-color: var(--bg-subtle) !important;
+      border: 1px solid var(--border-color) !important;
+      color: var(--text-main) !important;
+    }
+    html.dark header.lg\:hidden, html.light-theme header.lg\:hidden,
+    html.dark aside, html.light-theme aside {
+      background-color: var(--bg-app) !important;
+      border-color: var(--border-color) !important;
+      color: var(--text-main) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    html.dark .accent-bg, html.light-theme .accent-bg {
+      background: var(--accent) !important;
+      color: #ffffff !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row overflow-x-hidden">
