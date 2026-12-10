@@ -2918,6 +2918,7 @@ ${shapes}
 
     function renderCardEditor() {
       setupCardEditor();
+      syncCardInputs(); // تطابق القوائم والحقول مع الحالة الفعلية
       const { w, h } = cardState;
       const cat = CARD_CATEGORIES.find(c => c.key === cardState.cat) || CARD_CATEGORIES[0];
       const g = CARD_SHAPES[cardState.shape];
