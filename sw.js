@@ -1,5 +1,5 @@
 // sw.js — يخزن ملفات التطبيق عشان يشتغل بدون إنترنت
-const CACHE = 'abaad-v13';
+const CACHE = 'abaad-v14';
 const APP_FILES = [
   './',
   './index.html',
