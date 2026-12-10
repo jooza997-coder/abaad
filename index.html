@@ -935,12 +935,7 @@
 
           <div class="surface border rounded-2xl p-4 space-y-2">
             <h3 class="font-bold text-sm mb-1">الأدوات</h3>
-            <button data-card-tool="select" class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold transition accent-bg">
-              <i data-lucide="mouse-pointer-2" class="w-4 h-4"></i><span>تحديد</span>
-            </button>
-            <button id="cardRulerBtn" class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold subtle-bg border transition">
-              <i data-lucide="ruler" class="w-4 h-4"></i><span>مسطرة وأبعاد</span>
-            </button>
+            <div id="cardTools" class="space-y-2"></div>
           </div>
 
           <div class="surface border rounded-2xl p-4 space-y-2.5 text-xs">
@@ -2799,7 +2794,7 @@ ${shapes}
     const CARD_FOLD_LABELS = { none: 'بدون طي', center: 'ثنائي من المنتصف', thirds: 'ثلاثي' };
     const CARD_CORNER_LABELS = { sharp: 'زوايا قائمة', round: 'زوايا دائرية' };
 
-    const cardState = { cat: 'cards', shape: 'bifold', w: 140, h: 140, paper: 'cotton', fold: 'center', corner: 'sharp' };
+    const cardState = { cat: 'cards', shape: 'bifold', w: 140, h: 140, paper: 'cotton', fold: 'center', corner: 'sharp', hfold: false, inner: false, tab: false, text: '' };
     const cardLayers = { fold: true, design: false, bleed: false };
     const cardHistory = { undo: [], redo: [] };
     let cardZoom = 1;
@@ -2849,10 +2844,12 @@ ${shapes}
       const g = CARD_SHAPES[cardState.shape];
       const { w, h } = cardState;
       const r = cardRadius();
-      return {
-        cut: g.cut(w, h, r),
-        fold: cardLayers.fold && g.foldable ? g.fold(w, h, cardState.fold) : (cardLayers.fold ? g.fold(w, h, cardState.fold) : [])
-      };
+      const cut = g.cut(w, h, r);
+      if (cardState.inner) cut.push(cardRect(w * 0.15, h * 0.15, w * 0.7, h * 0.7, 4));
+      if (cardState.tab) cut.push(`M${w} ${h * 0.3} H${w + 10} V${h * 0.7} H${w} Z`);
+      let fold = cardLayers.fold ? g.fold(w, h, cardState.fold) : [];
+      if (cardState.hfold) fold = fold.concat([`M0 ${h / 2} H${w}`]);
+      return { cut, fold };
     }
 
     function setupCardEditor() {
@@ -2883,7 +2880,19 @@ ${shapes}
       document.getElementById('cardZoomOutBtn').addEventListener('click', () => { cardZoom = Math.max(0.5, +(cardZoom - 0.1).toFixed(2)); renderCardEditor(); });
       document.getElementById('cardResetBtn').addEventListener('click', () => commitCard(() => { cardState.w = 140; cardState.h = 140; }));
       document.getElementById('cardExportBtn').addEventListener('click', exportCardSvg);
-      document.getElementById('cardRulerBtn').addEventListener('click', () => { cardRuler = !cardRuler; renderCardEditor(); });
+      document.getElementById('cardTools').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-tool]');
+        if (!b) return;
+        const k = b.dataset.tool;
+        if (k === 'select') return;
+        if (k === 'ruler') { cardRuler = !cardRuler; renderCardEditor(); return; }
+        if (k === 'text') {
+          const t = prompt('النص اللي تبي تضيفه على القالب:', cardState.text || '');
+          if (t !== null) commitCard(() => { cardState.text = t.trim(); });
+          return;
+        }
+        commitCard(() => { cardState[k] = !cardState[k]; });
+      });
 
       // Mouse position in mm over the canvas
       document.getElementById('cardCanvas').addEventListener('mousemove', (e) => {
@@ -2940,12 +2949,24 @@ ${shapes}
       document.getElementById('cardPreview').innerHTML = `
         <svg viewBox="-14 -14 ${w + 28} ${h + 28}" class="w-full h-auto" style="display:block">
           ${bleed}${design}${fold}${cut}${ruler}
+          ${cardState.text ? `<text x="${w / 2}" y="${h / 2}" text-anchor="middle" dominant-baseline="middle" font-size="10" fill="#1c1c1c">${escapeHtml(cardState.text)}</text>` : ''}
           <text x="${w / 2}" y="-5" text-anchor="middle" font-size="6" fill="#1c1c1c">${w} ملم</text>
           <text x="${w + 5}" y="${h / 2}" text-anchor="middle" font-size="6" fill="#1c1c1c" transform="rotate(90 ${w + 5} ${h / 2})">${h} ملم</text>
         </svg>`;
       document.getElementById('cardPreview').style.zoom = cardZoom;
       document.getElementById('cardZoomVal').textContent = `${Math.round(cardZoom * 100)}%`;
-      document.getElementById('cardRulerBtn').className = `w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold transition ${cardRuler ? 'accent-bg' : 'subtle-bg border'}`;
+      const tools = [
+        { key: 'select', label: 'تحديد', icon: 'mouse-pointer-2', on: true },
+        { key: 'hfold', label: 'خط ثني / طي أفقي', icon: 'minus', on: cardState.hfold },
+        { key: 'inner', label: 'قص داخلي وزخرفة', icon: 'scissors', on: cardState.inner },
+        { key: 'tab', label: 'إضافة لسان إغلاق', icon: 'corner-up-right', on: cardState.tab },
+        { key: 'text', label: cardState.text ? `نص: ${cardState.text}` : 'إضافة نص', icon: 'type', on: !!cardState.text },
+        { key: 'ruler', label: 'مسطرة وأبعاد', icon: 'ruler', on: cardRuler }
+      ];
+      document.getElementById('cardTools').innerHTML = tools.map(t => `
+        <button data-tool="${t.key}" class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold transition ${t.on ? 'accent-bg' : 'subtle-bg border'}">
+          <i data-lucide="${t.icon}" class="w-4 h-4"></i><span class="truncate">${escapeHtml(t.label)}</span>
+        </button>`).join('');
 
       // Titles and dimensions
       document.getElementById('cardTitle').textContent = g.label;
