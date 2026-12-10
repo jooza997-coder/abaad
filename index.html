@@ -99,6 +99,13 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.35); border-radius: 999px; }
+    @media (max-width: 380px) {
+      header p { display: none; }
+      #mobileNavSelect { max-width: 8.5rem; }
+      div:has(> #cupResetPosBtn) { flex-wrap: wrap; }
+      #a4PreviewContainer { min-width: 0; max-width: 100%; }
+      #a4PreviewContainer svg { max-width: 100%; height: auto; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row overflow-x-hidden">
