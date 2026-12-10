@@ -106,6 +106,50 @@
       #a4PreviewContainer { min-width: 0; max-width: 100%; }
       #a4PreviewContainer svg { max-width: 100%; height: auto; }
     }
+    /* ===== Premium layer: one blue family, soft light, fine detail; text stays white/black ===== */
+    body {
+      background-image:
+        radial-gradient(1200px 600px at 85% -10%, rgba(255, 255, 255, 0.16), transparent 60%),
+        radial-gradient(900px 500px at -10% 110%, rgba(255, 255, 255, 0.10), transparent 60%),
+        linear-gradient(160deg, #4a8ddb 0%, #3d7fd1 55%, #4a8ddb 100%) !important;
+      background-attachment: fixed;
+    }
+    .surface {
+      border-radius: 24px !important;
+      border: 1px solid rgba(255, 255, 255, 0.28) !important;
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 24px 48px -30px rgba(12, 40, 90, 0.45) !important;
+      padding: 1.25rem !important;
+    }
+    .surface:hover { border-color: rgba(255, 255, 255, 0.38) !important; }
+    h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+    h3 { font-size: 0.92rem; font-weight: 700; letter-spacing: 0; opacity: 0.98; }
+    p { line-height: 1.8; }
+    label { letter-spacing: 0.01em; opacity: 0.92; }
+    .subtle-bg, input[type="number"], select {
+      border-radius: 14px !important;
+      background-color: rgba(255, 255, 255, 0.16) !important;
+      border-color: rgba(255, 255, 255, 0.3) !important;
+    }
+    input[type="number"]:focus, select:focus {
+      background-color: rgba(255, 255, 255, 0.24) !important;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.18) !important;
+      outline: none !important;
+    }
+    .accent-bg {
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0)) !important;
+      background-color: #2a7fe0 !important;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 14px 28px -16px rgba(12, 40, 90, 0.6) !important;
+      letter-spacing: 0.01em;
+    }
+    .accent-bg:hover { background-color: #1d6bc9 !important; }
+    header.lg\:hidden, aside {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(255, 255, 255, 0.2) !important;
+    }
+    ::selection { background: rgba(255, 255, 255, 0.35); color: #000; }
     /* ===== Refined system look (Apple/Canva-like): same palette, white text only ===== */
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', var(--font-family);
