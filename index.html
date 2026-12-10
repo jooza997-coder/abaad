@@ -106,6 +106,49 @@
       #a4PreviewContainer { min-width: 0; max-width: 100%; }
       #a4PreviewContainer svg { max-width: 100%; height: auto; }
     }
+    /* ===== Refined system look (Apple/Canva-like): same palette, white text only ===== */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', var(--font-family);
+      letter-spacing: 0.005em;
+    }
+    .surface {
+      border-radius: 22px !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      background-color: rgba(255, 255, 255, 0.10) !important;
+      backdrop-filter: blur(18px) saturate(1.2);
+      -webkit-backdrop-filter: blur(18px) saturate(1.2);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 18px 40px -22px rgba(10, 30, 70, 0.55) !important;
+    }
+    .subtle-bg {
+      background-color: rgba(255, 255, 255, 0.14) !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      border-radius: 14px;
+    }
+    input[type="number"], select {
+      background-color: rgba(255, 255, 255, 0.14) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.28) !important;
+    }
+    input[type="number"]::placeholder { color: rgba(255, 255, 255, 0.6); }
+    select option { color: #111111; background: #ffffff; }
+    .accent-bg {
+      background-color: var(--accent) !important;
+      color: #ffffff !important;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 10px 22px -12px rgba(10, 30, 70, 0.6) !important;
+    }
+    .accent-bg:hover { background-color: var(--accent-hover) !important; }
+    button:not(.accent-bg):not(.htype-btn):not(.unit-btn) {
+      border-radius: 999px;
+    }
+    header.lg\:hidden, aside {
+      background-color: rgba(255, 255, 255, 0.10) !important;
+      backdrop-filter: blur(20px) saturate(1.3);
+      -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    }
+    h1, h2, h3 { font-weight: 700; letter-spacing: -0.015em; }
+    h3 { font-size: 0.95rem; }
     /* ===== Polish: refined surfaces, motion and rhythm (colors unchanged) ===== */
     body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
     .surface {
