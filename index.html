@@ -86,7 +86,7 @@
       background-size: 16px 16px;
       background-position: 0 0, 0 8px, 8px -8px, -8px 0;
     }
-    input[type="number"]::-webkit-inner-spin-button {
+    input[data-num]::-webkit-inner-spin-button {
       opacity: 0.7;
     }
     select option { background-color: var(--bg-surface); color: var(--text-main); }
@@ -121,13 +121,13 @@
       padding: 1.1rem !important;
     }
     .surface:hover { border-color: #8fbcef !important; }
-    .subtle-bg, input[type="number"], select {
+    .subtle-bg, input[data-num], select {
       background-color: #6aa3e3 !important;
       border: 1px solid #8fbcef !important;
       border-radius: 12px !important;
       box-shadow: none !important;
     }
-    input[type="number"]:focus, select:focus {
+    input[data-num]:focus, select:focus {
       background-color: #7fb1e8 !important;
       box-shadow: none !important;
       border-color: #ffffff !important;
@@ -167,12 +167,12 @@
     h3 { font-size: 0.92rem; font-weight: 700; letter-spacing: 0; opacity: 0.98; }
     p { line-height: 1.8; }
     label { letter-spacing: 0.01em; opacity: 0.92; }
-    .subtle-bg, input[type="number"], select {
+    .subtle-bg, input[data-num], select {
       border-radius: 14px !important;
       background-color: rgba(255, 255, 255, 0.16) !important;
       border-color: rgba(255, 255, 255, 0.3) !important;
     }
-    input[type="number"]:focus, select:focus {
+    input[data-num]:focus, select:focus {
       background-color: rgba(255, 255, 255, 0.24) !important;
       box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.18) !important;
       outline: none !important;
@@ -208,12 +208,12 @@
       border: 1px solid rgba(255, 255, 255, 0.22) !important;
       border-radius: 14px;
     }
-    input[type="number"], select {
+    input[data-num], select {
       background-color: rgba(255, 255, 255, 0.14) !important;
       color: #ffffff !important;
       border-color: rgba(255, 255, 255, 0.28) !important;
     }
-    input[type="number"]::placeholder { color: rgba(255, 255, 255, 0.6); }
+    input[data-num]::placeholder { color: rgba(255, 255, 255, 0.6); }
     select option { color: #111111; background: #ffffff; }
     .accent-bg {
       background-color: var(--accent) !important;
@@ -277,12 +277,12 @@
       color: #1c1c1c !important;
     }
     .surface:hover { border-color: #cfc3a8 !important; }
-    .subtle-bg, input[type="number"], select {
+    .subtle-bg, input[data-num], select {
       background-color: #efe9dc !important;
       border: 1px solid #e2d9c6 !important;
       color: #1c1c1c !important;
     }
-    input[type="number"]:focus, select:focus {
+    input[data-num]:focus, select:focus {
       background-color: #fbf9f4 !important;
       border-color: #a77d50 !important;
     }
@@ -319,7 +319,7 @@
       -webkit-backdrop-filter: none !important;
     }
     html.dark .subtle-bg, html.light-theme .subtle-bg,
-    html.dark input[type="number"], html.light-theme input[type="number"],
+    html.dark input[data-num], html.light-theme input[data-num],
     html.dark select, html.light-theme select {
       background-color: var(--bg-subtle) !important;
       border: 1px solid var(--border-color) !important;
@@ -2907,9 +2907,55 @@ ${shapes}
       return { cut, fold };
     }
 
+    // تحويل الأرقام العربية (٠-٩) والفارزة العربية (٫ ،) إلى الإنجليزي
+    function normalizeNumText(str) {
+      return String(str)
+        .replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x0660))
+        .replace(/[\u06F0-\u06F9]/g, c => String(c.charCodeAt(0) - 0x06F0))
+        .replace(/[\u066B\u060C]/g, '.')
+        .replace(/[^0-9.\-]/g, '');
+    }
+
+    // أزرار + و − لكل حقل رقمي، بخطوة 0.1 (تقبل الكسور مثل 6.1)
+    function addStepButtons(inp) {
+      if (inp.dataset.stepped) return;
+      inp.dataset.stepped = '1';
+      // نص بدل رقم عشان يقبل الأرقام العربية، وتتحول تلقائياً للإنجليزي
+      inp.type = 'text';
+      inp.inputMode = 'decimal';
+      inp.dataset.num = '1';
+      inp.addEventListener('input', () => {
+        const fixed = normalizeNumText(inp.value);
+        if (fixed !== inp.value) inp.value = fixed;
+      });
+      inp.classList.remove('w-full');
+      inp.classList.add('flex-1', 'min-w-0');
+      const wrap = document.createElement('div');
+      wrap.className = 'flex items-center gap-1 w-full';
+      inp.parentNode.insertBefore(wrap, inp);
+      const mk = (sym, d) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = sym;
+        b.className = 'w-8 h-9 rounded-lg subtle-bg border text-sm font-bold shrink-0';
+        b.addEventListener('click', () => {
+          let v = Math.round(((parseFloat(inp.value) || 0) + d * 0.1) * 10) / 10;
+          if (inp.min !== '' && v < parseFloat(inp.min)) v = parseFloat(inp.min);
+          inp.value = v;
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+          inp.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        return b;
+      };
+      wrap.appendChild(mk('\u2212', -1));
+      wrap.appendChild(inp);
+      wrap.appendChild(mk('+', 1));
+    }
+
     function setupCardEditor() {
       if (cardEditorReady) return;
       cardEditorReady = true;
+
 
       const selP = document.getElementById('selCardPaper');
       selP.innerHTML = Object.entries(CARD_PAPERS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('');
@@ -3130,6 +3176,7 @@ ${paths}
 
     // ==================== INITIALIZATION ====================
     function init() {
+      document.querySelectorAll('input[type="number"]').forEach(addStepButtons);
       loadStorage();
       applySettings();
       updateSavedBadge();
