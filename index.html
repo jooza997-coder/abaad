@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>أبعاد — استوديو قوالب الأكواب والتصميم</title>
-  <meta name="theme-color" content="#0f4185" />
+  <meta name="theme-color" content="#4f8fd9" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -17,15 +17,15 @@
   <link href="vendor/fonts.css" rel="stylesheet">
   <style>
     :root {
-      --accent: #1a8cff;
-      --accent-hover: #0070e0;
-      --accent-soft: rgba(26, 140, 255, 0.22);
-      --bg-app: #0a3166;
-      --bg-surface: #0f4185;
-      --bg-subtle: #154e9c;
+      --accent: #2a7fe0;
+      --accent-hover: #1d6bc9;
+      --accent-soft: rgba(42, 127, 224, 0.25);
+      --bg-app: #3d7fd1;
+      --bg-surface: #4f8fd9;
+      --bg-subtle: #6aa3e3;
       --text-main: #ffffff;
-      --text-muted: #bdd6f7;
-      --border-color: #2563b8;
+      --text-muted: #ffffff;
+      --border-color: #8fbcef;
       --font-family: 'Cairo', 'Tajawal', sans-serif;
       --base-font-size: 14px;
     }
@@ -846,15 +846,15 @@
       <div class="space-y-2.5 text-xs leading-relaxed">
         <div class="p-3 rounded-xl subtle-bg border">
           <div class="font-bold mb-0.5">📱 الآيفون والآيباد (Safari):</div>
-          <div class="text-[var(--text-muted)]">افتحي الرابط في متصفح <strong>Safari</strong> ← اضغطي زر <strong>المشاركة</strong> بالأسفل ← اختاري <strong>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</strong>.</div>
+          <div class="text-[var(--text-muted)]">افتح الرابط في متصفح <strong>Safari</strong> ← اضغط زر <strong>المشاركة</strong> بالأسفل ← اختر <strong>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</strong>.</div>
         </div>
         <div class="p-3 rounded-xl subtle-bg border">
           <div class="font-bold mb-0.5">🤖 الأندرويد (Chrome):</div>
-          <div class="text-[var(--text-muted)]">افتحي الرابط في <strong>Chrome</strong> ← اضغطي قائمة (<strong>⋮</strong>) بالأعلى ← اختاري <strong>تثبيت التطبيق (Install app)</strong>.</div>
+          <div class="text-[var(--text-muted)]">افتح الرابط في <strong>Chrome</strong> ← اضغط القائمة (<strong>⋮</strong>) بالأعلى ← اختر <strong>تثبيت التطبيق (Install app)</strong>.</div>
         </div>
         <div class="p-3 rounded-xl subtle-bg border">
           <div class="font-bold mb-0.5">💻 الكمبيوتر (ويندوز وماك):</div>
-          <div class="text-[var(--text-muted)]">من متصفح <strong>Chrome</strong> أو <strong>Edge</strong> اضغطي أيقونة التثبيت في شريط العنوان أو القائمة (<strong>⋮</strong>) ← <strong>تثبيت كتطبيق / إنشاء اختصار</strong>.</div>
+          <div class="text-[var(--text-muted)]">من متصفح <strong>Chrome</strong> أو <strong>Edge</strong> اضغط أيقونة التثبيت في شريط العنوان أو القائمة (<strong>⋮</strong>) ← <strong>تثبيت كتطبيق / إنشاء اختصار</strong>.</div>
         </div>
       </div>
       <div class="flex justify-end">
@@ -2642,25 +2642,8 @@ ${shapes}
       lucide.createIcons();
     }
 
-    // ==================== PWA MANIFEST & INSTALL HANDLER ====================
+    // ==================== INSTALL HANDLER (manifest.json is the static file) ====================
     let deferredInstallPrompt = null;
-    try {
-      const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%237c3aed'/%3E%3Cpath d='M58 58h76l-10 86H68L58 58z' fill='none' stroke='white' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M48 58h96M82 36h28l-6 22' fill='none' stroke='white' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E";
-      const manifestObj = {
-        name: 'أبعاد — قوالب الأكواب والتصميم',
-        short_name: 'أبعاد',
-        start_url: '.',
-        display: 'standalone',
-        background_color: '#f6f7fb',
-        theme_color: '#7c3aed',
-        icons: [{ src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' }]
-      };
-      const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-      const mLink = document.createElement('link');
-      mLink.rel = 'manifest';
-      mLink.href = URL.createObjectURL(mBlob);
-      document.head.appendChild(mLink);
-    } catch (e) {}
 
     window.addEventListener('beforeinstallprompt', e => {
       e.preventDefault();
@@ -2682,6 +2665,14 @@ ${shapes}
       init();
       document.getElementById('installAppBtn').addEventListener('click', triggerInstallApp);
       document.getElementById('mobileInstallBtn').addEventListener('click', triggerInstallApp);
+      const hideInstallButtons = () => {
+        document.getElementById('installAppBtn').classList.add('hidden');
+        document.getElementById('mobileInstallBtn').classList.add('hidden');
+      };
+      if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+        hideInstallButtons();
+      }
+      window.addEventListener('appinstalled', hideInstallButtons);
       const closeInst = () => {
         const m = document.getElementById('installModal');
         m.classList.add('hidden');
