@@ -106,6 +106,31 @@
       #a4PreviewContainer { min-width: 0; max-width: 100%; }
       #a4PreviewContainer svg { max-width: 100%; height: auto; }
     }
+    /* ===== Polish: refined surfaces, motion and rhythm (colors unchanged) ===== */
+    body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    .surface {
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 10px 28px -16px rgba(15, 23, 42, 0.35);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .surface:hover { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1), 0 14px 32px -16px rgba(15, 23, 42, 0.4); }
+    h1, h2, h3 { letter-spacing: -0.01em; }
+    button, a { transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease; }
+    button:active { transform: scale(0.98); }
+    .accent-bg { box-shadow: 0 6px 16px -8px rgba(42, 127, 224, 0.7); }
+    .accent-bg:hover { box-shadow: 0 8px 20px -8px rgba(42, 127, 224, 0.85); }
+    input:focus-visible, select:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .subtle-bg { transition: background-color 0.2s ease, border-color 0.2s ease; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] > summary { margin-bottom: 0.25rem; }
+    header.lg\:hidden { backdrop-filter: saturate(1.4) blur(8px); }
+    ::selection { background: var(--accent-soft); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row overflow-x-hidden">
