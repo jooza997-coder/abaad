@@ -3047,10 +3047,11 @@ ${paths}
     }
 
     function applySettings() {
-      const tm = state.settings.themeMode || (state.settings.dark ? 'dark' : 'royal');
+      const tm0 = state.settings.themeMode || (state.settings.dark ? 'dark' : 'royal');
+      const tm = tm0 === 'light' ? 'royal' : tm0; // الوايت ألغي، يرجع للافتراضي
       document.documentElement.classList.toggle('dark', tm === 'dark');
-      document.documentElement.classList.toggle('light-theme', tm === 'light');
-      document.getElementById('themeLabel').textContent = tm === 'royal' ? 'الأزرق الملكي' : (tm === 'light' ? 'الوضع النهاري' : 'الوضع الليلي');
+      document.documentElement.classList.toggle('light-theme', false);
+      document.getElementById('themeLabel').textContent = tm === 'dark' ? 'الوضع الليلي' : 'الوضع الافتراضي';
       document.documentElement.style.setProperty('--font-family', state.settings.fontFamily);
       document.documentElement.style.setProperty('--base-font-size', state.settings.fontSize);
       document.documentElement.style.setProperty('--accent', state.settings.accent);
@@ -3095,7 +3096,7 @@ ${paths}
 
       // Theme buttons
       const toggleTheme = () => {
-        const order = ['royal', 'light', 'dark'];
+        const order = ['royal', 'dark'];
         const cur = state.settings.themeMode || 'royal';
         state.settings.themeMode = order[(order.indexOf(cur) + 1) % order.length];
         state.settings.dark = state.settings.themeMode === 'dark';
