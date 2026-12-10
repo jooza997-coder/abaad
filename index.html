@@ -505,14 +505,14 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <span class="text-xs font-bold flex items-center gap-1.5">
             <i data-lucide="zap" class="w-3.5 h-3.5 accent-text"></i>
-            أنواع الأكواب (اضغط على النوع وتنعبى المقاسات، وتقدر تعدّلها):
+            مرجعية مقاسات الأونص السريعة (اختياري — يمكنك التعديل بحرية):
           </span>
           <div class="flex items-center gap-1.5 subtle-bg border rounded-lg p-0.5 text-xs">
             <button data-unit="cm" class="unit-btn px-2.5 py-1 rounded-md font-bold accent-bg">سنتيمتر (سم)</button>
             <button data-unit="mm" class="unit-btn px-2.5 py-1 rounded-md font-semibold text-[var(--text-muted)]">مليمتر (مم)</button>
           </div>
         </div>
-        <div id="ozPresetsRow" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        <div id="ozPresetsRow" class="flex flex-wrap gap-1.5"></div>
       </div>
 
       <!-- Main Grid: Controls + A4 Preview -->
@@ -2663,11 +2663,8 @@ ${shapes}
       const presetsRow = document.getElementById('ozPresetsRow');
       OZ_PRESETS.forEach(p => {
         const b = document.createElement('button');
-        b.className = 'flex flex-col items-start gap-1.5 p-3 rounded-2xl surface border text-right transition hover:border-[var(--accent)]';
-        b.innerHTML = `
-          <span class="w-8 h-8 rounded-xl subtle-bg border flex items-center justify-center"><i data-lucide="cup-soda" class="w-4 h-4 accent-text"></i></span>
-          <span class="text-xs font-extrabold">${p.label}</span>
-          <span class="text-[10px] text-[var(--text-muted)]">فتحة ${p.topD * 10} · قاع ${p.botD * 10} · ارتفاع ${p.h * 10} ملم</span>`;
+        b.className = 'px-2.5 py-1.5 rounded-xl subtle-bg border text-xs font-bold hover:border-[var(--accent)] transition';
+        b.textContent = `${p.label} (${p.oz})`;
         b.addEventListener('click', () => {
           state.topD = p.topD * 10;
           state.botD = p.botD * 10;
