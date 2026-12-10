@@ -1402,7 +1402,17 @@
         const s = localStorage.getItem('abaad_cup_saved_v1');
         state.savedTemplates = s ? JSON.parse(s) : [...DEFAULT_SAVED];
         const st = localStorage.getItem('abaad_cup_settings_v1');
-        if (st) Object.assign(state.settings, JSON.parse(st));
+        if (st) {
+          const saved = JSON.parse(st);
+          Object.assign(state.settings, saved);
+          // ترحيل لمرة واحدة: الإعدادات القديمة (لون أزرق محفوظ) ترجع للكرافت
+          if (!saved.paletteV || saved.paletteV < 2) {
+            state.settings.accent = '#a77d50';
+            state.settings.accentHover = '#8f6a42';
+            state.settings.paletteV = 2;
+            saveSettingsStorage();
+          }
+        }
       } catch (e) {
         state.savedTemplates = [...DEFAULT_SAVED];
       }
