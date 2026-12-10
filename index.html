@@ -397,7 +397,16 @@
 
       <!-- Navigation -->
       <nav class="space-y-1.5" id="sidebarNav">
-        <p class="px-3.5 pt-1 pb-1 text-[11px] font-bold tracking-wide opacity-70">قسم الأكواب</p>
+        <div class="grid grid-cols-2 gap-2 pb-2">
+          <button data-section="cups" class="flex flex-col items-center gap-1.5 py-3 rounded-2xl surface border text-[11px] font-bold transition">
+            <i data-lucide="cup-soda" class="w-5 h-5 accent-text"></i>
+            <span>الأكواب</span>
+          </button>
+          <button data-section="shapes" class="flex flex-col items-center gap-1.5 py-3 rounded-2xl surface border text-[11px] font-bold transition">
+            <i data-lucide="shapes" class="w-5 h-5 accent-text"></i>
+            <span>باقي الأشكال</span>
+          </button>
+        </div>
         <button data-tab="calculator" class="nav-btn active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition">
           <i data-lucide="ruler" class="w-4 h-4 shrink-0"></i>
           <span>حاسبة شريط الأكواب</span>
@@ -411,7 +420,6 @@
           <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
           <span>مستشار المقاسات الذكي</span>
         </button>
-        <p class="px-3.5 pt-3 pb-1 text-[11px] font-bold tracking-wide opacity-70">قسم باقي الأشكال</p>
         <button data-tab="designer" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]">
           <i data-lucide="pen-tool" class="w-4 h-4 shrink-0"></i>
           <span>المصمم الحر</span>
@@ -445,6 +453,15 @@
 
   <!-- Main Content Area -->
   <main class="flex-1 min-w-0 p-4 lg:p-6 max-w-[1440px] mx-auto w-full">
+
+    <!-- Top tab bar -->
+    <nav id="topTabs" class="flex items-center gap-1.5 overflow-x-auto pb-3 mb-4">
+      <button data-top="calculator" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">حاسبة الأكواب</button>
+      <button data-top="saved" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">القوالب المحفوظة</button>
+      <button data-top="advisor" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">المستشار الذكي</button>
+      <button data-top="designer" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">المصمم الحر</button>
+      <button data-top="settings" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">الإعدادات</button>
+    </nav>
 
     <!-- ==================== TAB 1: CUP CALCULATOR ==================== -->
     <section id="tab-calculator" class="tab-panel space-y-5">
@@ -2568,9 +2585,22 @@ ${shapes}
       state.stripD = (parseFloat(document.getElementById('inpStripD').value) || 0) * mul;
     }
 
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-top], [data-section]');
+      if (!t) return;
+      if (t.dataset.top) switchTab(t.dataset.top);
+      if (t.dataset.section === 'cups') switchTab('calculator');
+      if (t.dataset.section === 'shapes') switchTab('designer');
+    });
+
     function switchTab(tabName) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      document.querySelectorAll('#topTabs [data-top]').forEach(b => {
+        const on = b.dataset.top === tabName;
+        b.classList.toggle('accent-bg', on);
+        b.classList.toggle('text-[var(--text-muted)]', !on);
+      });
 
       document.querySelectorAll('#sidebarNav .nav-btn').forEach(b => {
         if (b.dataset.tab === tabName) {
