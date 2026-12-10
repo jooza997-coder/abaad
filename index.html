@@ -270,6 +270,9 @@
             </div>
           </div>
 
+          <!-- Input sanity warning (filled by renderCalculator) -->
+          <div id="cupWarning" class="hidden text-xs font-bold leading-6 p-3 rounded-xl border subtle-bg"></div>
+
           <!-- Measuring Guide -->
           <details class="surface border rounded-2xl p-4">
             <summary class="font-bold text-sm cursor-pointer flex items-center gap-2">
@@ -1143,6 +1146,21 @@
       };
     }
 
+    // ==================== IMPOSSIBLE SIZE CHECK ====================
+    function cupInputWarning() {
+      if (!(state.topD > 0) || !(state.botD > 0) || !(state.height > 0)) {
+        return 'أدخل أرقام أكبر من صفر في الأقطار والطول.';
+      }
+      if (state.botD > state.topD) {
+        return 'القطر السفلي أكبر من العلوي، البرنامج بيعدّله تلقائياً. الأفضل تصحّحه أنت.';
+      }
+      const dr = (state.topD - state.botD) / 2;
+      if (state.hType !== 'vertical' && state.height < dr) {
+        return 'الطول المائل أصغر من فرق نصفي القطرين، فالكوب ما يطلع. زوّد الطول أو قلل الفرق بين القطرين.';
+      }
+      return null;
+    }
+
     // ==================== PAPER STRIP AROUND THE CUP (ring between two heights) ====================
     function computeStripGeometry() {
       const topD = Math.max(10, state.topD);
@@ -1330,6 +1348,13 @@
       document.getElementById('statPacking').textContent = layout.isSplit
         ? 'مقسّم على ورقتين A4'
         : `${layout.countPerSheet} ${layout.countPerSheet === 1 ? 'قالب' : 'قوالب'} في A4`;
+
+      const warnEl = document.getElementById('cupWarning');
+      const warnMsg = cupInputWarning();
+      if (warnEl) {
+        warnEl.textContent = warnMsg || '';
+        warnEl.classList.toggle('hidden', !warnMsg);
+      }
 
       const pill = document.getElementById('sheetStatusPill');
       const splitNotice = document.getElementById('splitNotice');
