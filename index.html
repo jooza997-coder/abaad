@@ -395,6 +395,7 @@
       <button data-top="saved" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">القوالب المحفوظة</button>
       <button data-top="advisor" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">المستشار الذكي</button>
       <button data-top="designer" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">المصمم الحر</button>
+      <button data-top="cards" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">الكروت والأظرف</button>
       <button data-top="settings" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">الإعدادات</button>
     </nav>
     <div class="flex items-center gap-2 min-w-[180px] justify-end">
@@ -449,6 +450,10 @@
         <button data-tab="designer" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]">
           <i data-lucide="pen-tool" class="w-4 h-4 shrink-0"></i>
           <span>المصمم الحر</span>
+        </button>
+        <button data-tab="cards" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]">
+          <i data-lucide="mail" class="w-4 h-4 shrink-0"></i>
+          <span>الكروت والأظرف</span>
         </button>
         <p class="px-3.5 pt-3 pb-1 text-[11px] font-bold tracking-wide opacity-70">الإعدادات</p>
         <button data-tab="settings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]">
@@ -829,6 +834,70 @@
     </section>
 
     <!-- ==================== TAB 4: FREEFORM DESIGNER ==================== -->
+    <!-- ==================== TAB: CARDS & ENVELOPES ==================== -->
+    <section id="tab-cards" class="tab-panel hidden space-y-5">
+      <div>
+        <h2 class="text-xl font-extrabold">الكروت والأظرف</h2>
+        <p class="text-xs text-[var(--text-muted)]">اختر الشكل، حدد المقاس، وصدّر ملف قص A4 جاهز للطباعة والقص</p>
+      </div>
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        <!-- Properties -->
+        <div class="xl:col-span-3 space-y-4">
+          <div class="surface border rounded-2xl p-4 space-y-3">
+            <h3 class="font-bold text-sm">خصائص القالب</h3>
+            <div>
+              <label class="block text-xs font-semibold mb-1">العرض (ملم)</label>
+              <input id="inpCardW" type="number" min="20" step="1" value="140" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">الارتفاع (ملم)</label>
+              <input id="inpCardH" type="number" min="20" step="1" value="140" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">الورق</label>
+              <select id="selCardPaper" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]"></select>
+            </div>
+          </div>
+          <div class="surface border rounded-2xl p-4 space-y-3">
+            <h3 class="font-bold text-sm">تصفح القوالب السريعة</h3>
+            <div id="cardGallery" class="grid grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Preview -->
+        <div class="xl:col-span-6 space-y-4">
+          <div class="surface border rounded-2xl p-4 space-y-4">
+            <h3 id="cardTitle" class="font-bold text-sm"></h3>
+            <div class="checkerboard rounded-xl border border-[var(--border-color)] p-6 flex items-center justify-center min-h-[420px]">
+              <div id="cardPreview" class="w-full max-w-[460px]"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="cardExportBtn" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl accent-bg text-xs font-bold">
+                <i data-lucide="scissors" class="w-4 h-4"></i>
+                <span>تصدير ملف قص SVG</span>
+              </button>
+              <button id="cardResetBtn" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl surface border text-xs font-bold">
+                <i data-lucide="rotate-ccw" class="w-4 h-4 accent-text"></i>
+                <span>إعادة ضبط المقاس</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="xl:col-span-3 space-y-4">
+          <div class="surface border rounded-2xl p-4 space-y-2.5 text-xs">
+            <h3 class="font-bold text-sm mb-1">ملخص القالب</h3>
+            <div class="flex justify-between gap-2"><span>الشكل</span><strong id="cardSumShape"></strong></div>
+            <div class="flex justify-between gap-2"><span>الأبعاد</span><strong id="cardSumSize"></strong></div>
+            <div class="flex justify-between gap-2"><span>الورق</span><strong id="cardSumPaper"></strong></div>
+            <div class="flex justify-between gap-2"><span>السماكة (تقريبية)</span><strong id="cardSumThick"></strong></div>
+            <div class="flex justify-between gap-2"><span>عدد القطع</span><strong>1</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="tab-designer" class="tab-panel hidden space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -2612,9 +2681,117 @@ ${shapes}
       if (t.dataset.section === 'shapes') switchTab('designer');
     });
 
+    // ==================== CARDS & ENVELOPES EDITOR ====================
+    const CARD_SHAPES = {
+      bifold: {
+        label: 'كرت ثنائي الطي', icon: 'book-open',
+        cut: (w, h) => [`M0 0 H${w} V${h} H0 Z`],
+        fold: (w, h) => [`M${w / 2} 0 V${h}`]
+      },
+      envelope: {
+        label: 'ظرف بريدي', icon: 'mail',
+        cut: (w, h) => { const f = h * 0.42; return [`M0 0 L${w / 2} ${f} L${w} 0 V${h} H0 Z`]; },
+        fold: (w, h) => { const f = h * 0.42; return [`M0 0 L${w / 2} ${f} L${w} 0`]; }
+      },
+      frame: {
+        label: 'كرت مفرغ بإطار', icon: 'frame',
+        cut: (w, h) => [`M0 0 H${w} V${h} H0 Z`, `M${w * 0.1} ${h * 0.1} H${w * 0.9} V${h * 0.9} H${w * 0.1} Z`],
+        fold: () => []
+      },
+      plain: {
+        label: 'كرت عادي', icon: 'rectangle-horizontal',
+        cut: (w, h) => [`M0 0 H${w} V${h} H0 Z`],
+        fold: () => []
+      }
+    };
+    const CARD_PAPERS = {
+      cotton: { label: 'ورق قطن فاخر 300 جرام', thick: 0.4 },
+      kraft: { label: 'ورق كرافت 350 جرام', thick: 0.5 },
+      photo: { label: 'ورق فوتو 230 جرام', thick: 0.3 }
+    };
+    const cardState = { shape: 'bifold', w: 140, h: 140, paper: 'cotton' };
+    let cardEditorReady = false;
+
+    function setupCardEditor() {
+      if (cardEditorReady) return;
+      cardEditorReady = true;
+      const selP = document.getElementById('selCardPaper');
+      selP.innerHTML = Object.entries(CARD_PAPERS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('');
+      selP.value = cardState.paper;
+      selP.addEventListener('change', () => { cardState.paper = selP.value; renderCardEditor(); });
+      ['inpCardW', 'inpCardH'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          const w = parseFloat(document.getElementById('inpCardW').value);
+          const h = parseFloat(document.getElementById('inpCardH').value);
+          if (w > 0) cardState.w = w;
+          if (h > 0) cardState.h = h;
+          renderCardEditor();
+        });
+      });
+      document.getElementById('cardResetBtn').addEventListener('click', () => {
+        cardState.w = 140; cardState.h = 140;
+        document.getElementById('inpCardW').value = 140;
+        document.getElementById('inpCardH').value = 140;
+        renderCardEditor();
+      });
+      document.getElementById('cardExportBtn').addEventListener('click', exportCardSvg);
+    }
+
+    function renderCardEditor() {
+      setupCardEditor();
+      const g = CARD_SHAPES[cardState.shape];
+      const { w, h } = cardState;
+      const paper = CARD_PAPERS[cardState.paper];
+
+      document.getElementById('cardGallery').innerHTML = Object.entries(CARD_SHAPES).map(([k, s]) => `
+        <button data-card="${k}" class="flex flex-col items-start gap-1.5 p-3 rounded-2xl border text-right transition ${k === cardState.shape ? 'accent-bg' : 'surface'}">
+          <i data-lucide="${s.icon}" class="w-4 h-4"></i>
+          <span class="text-xs font-bold">${s.label}</span>
+        </button>`).join('');
+      document.querySelectorAll('#cardGallery [data-card]').forEach(b => {
+        b.addEventListener('click', () => { cardState.shape = b.dataset.card; renderCardEditor(); });
+      });
+
+      const cut = g.cut(w, h).map(d => `<path d="${d}" fill="none" stroke="#1c1c1c" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join('');
+      const fold = g.fold(w, h).map(d => `<path d="${d}" fill="none" stroke="#a77d50" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`).join('');
+      document.getElementById('cardPreview').innerHTML = `
+        <svg viewBox="-14 -14 ${w + 28} ${h + 28}" class="w-full h-auto" style="display:block">
+          ${cut}${fold}
+          <text x="${w / 2}" y="-5" text-anchor="middle" font-size="6" fill="#1c1c1c">${w} ملم</text>
+          <text x="${w + 5}" y="${h / 2}" text-anchor="middle" font-size="6" fill="#1c1c1c" transform="rotate(90 ${w + 5} ${h / 2})">${h} ملم</text>
+        </svg>`;
+
+      document.getElementById('cardTitle').textContent = g.label;
+      document.getElementById('cardSumShape').textContent = g.label;
+      document.getElementById('cardSumSize').textContent = `${w} × ${h} ملم`;
+      document.getElementById('cardSumPaper').textContent = paper.label;
+      document.getElementById('cardSumThick').textContent = `${paper.thick} ملم`;
+      lucide.createIcons();
+    }
+
+    function exportCardSvg() {
+      const g = CARD_SHAPES[cardState.shape];
+      const { w, h } = cardState;
+      if (w > A4_W_MM - 2 || h > A4_H_MM - 2) {
+        showToast('القالب أكبر من ورقة A4، قلل المقاس');
+        return;
+      }
+      const x = (A4_W_MM - w) / 2, y = (A4_H_MM - h) / 2;
+      const paths = g.cut(w, h).map(d => `<path d="${d}" fill="none" stroke="#000000" stroke-width="0.25" />`).join('\n');
+      const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<g transform="translate(${x.toFixed(3)}, ${y.toFixed(3)})">
+${paths}
+</g>
+</svg>`;
+      downloadBlob(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), `abaad_${cardState.shape}_cut.svg`);
+      showToast('تم تصدير ملف القص SVG');
+    }
+
     function switchTab(tabName) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      if (tabName === 'cards') renderCardEditor();
       document.querySelectorAll('#topTabs [data-top]').forEach(b => {
         const on = b.dataset.top === tabName;
         b.classList.toggle('accent-bg', on);
