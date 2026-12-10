@@ -382,10 +382,36 @@
   </header>
 
   <!-- Right-Side Sidebar (Desktop) -->
-  <aside class="hidden lg:flex lg:flex-col w-64 shrink-0 surface border-l min-h-screen sticky top-0 h-screen justify-between p-4 z-20">
+  <!-- Desktop full-width header: brand, section tabs, actions -->
+  <header class="hidden lg:flex fixed top-0 inset-x-0 h-16 z-40 items-center justify-between gap-6 px-6 border-b" style="background-color: var(--bg-app); border-color: var(--border-color);">
+    <div class="flex items-center gap-2.5 min-w-[180px]">
+      <div class="w-9 h-9 rounded-xl accent-bg flex items-center justify-center">
+        <i data-lucide="cup-soda" class="w-5 h-5"></i>
+      </div>
+      <span class="font-extrabold text-base brand-title">أبعاد</span>
+    </div>
+    <nav id="topTabs" class="flex items-center gap-1.5 overflow-x-auto">
+      <button data-top="calculator" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">حاسبة الأكواب</button>
+      <button data-top="saved" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">القوالب المحفوظة</button>
+      <button data-top="advisor" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">المستشار الذكي</button>
+      <button data-top="designer" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">المصمم الحر</button>
+      <button data-top="settings" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">الإعدادات</button>
+    </nav>
+    <div class="flex items-center gap-2 min-w-[180px] justify-end">
+      <button data-proxy="desktopThemeBtn" class="p-2.5 rounded-xl subtle-bg border transition" title="تبديل المظهر">
+        <i data-lucide="sun-moon" class="w-4 h-4"></i>
+      </button>
+      <button data-proxy="installAppBtn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl accent-bg text-xs font-bold transition">
+        <i data-lucide="download" class="w-4 h-4"></i>
+        <span>تثبيت</span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="hidden lg:flex lg:flex-col w-64 shrink-0 surface border-l min-h-screen sticky top-16 h-[calc(100vh-4rem)] justify-between p-4 z-20 lg:mt-16">
     <div class="space-y-6">
       <!-- Brand -->
-      <div class="flex items-center gap-3 px-2 pt-1">
+      <div class="flex items-center gap-3 px-2 pt-1 lg:hidden">
         <div class="w-10 h-10 rounded-2xl accent-bg flex items-center justify-center shadow-md">
           <i data-lucide="cup-soda" class="w-5 h-5"></i>
         </div>
@@ -452,16 +478,7 @@
   </aside>
 
   <!-- Main Content Area -->
-  <main class="flex-1 min-w-0 p-4 lg:p-6 max-w-[1440px] mx-auto w-full">
-
-    <!-- Top tab bar -->
-    <nav id="topTabs" class="flex items-center gap-1.5 overflow-x-auto pb-3 mb-4">
-      <button data-top="calculator" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">حاسبة الأكواب</button>
-      <button data-top="saved" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">القوالب المحفوظة</button>
-      <button data-top="advisor" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">المستشار الذكي</button>
-      <button data-top="designer" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">المصمم الحر</button>
-      <button data-top="settings" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border surface transition">الإعدادات</button>
-    </nav>
+  <main class="flex-1 min-w-0 p-4 lg:p-6 lg:mt-16 max-w-[1440px] mx-auto w-full">
 
     <!-- ==================== TAB 1: CUP CALCULATOR ==================== -->
     <section id="tab-calculator" class="tab-panel space-y-5">
@@ -2586,6 +2603,8 @@ ${shapes}
     }
 
     document.addEventListener('click', (e) => {
+      const p = e.target.closest('[data-proxy]');
+      if (p) { const target = document.getElementById(p.dataset.proxy); if (target) target.click(); return; }
       const t = e.target.closest('[data-top], [data-section]');
       if (!t) return;
       if (t.dataset.top) switchTab(t.dataset.top);
