@@ -283,6 +283,13 @@
                 <input id="inpOverlap" type="number" step="0.1" min="0" value="0.5" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]" />
               </div>
               <div>
+                <label class="block text-xs font-semibold mb-1">مكان اللزقة</label>
+                <select id="selGlueSide" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]">
+                  <option value="right">يمين</option>
+                  <option value="left">يسار</option>
+                </select>
+              </div>
+              <div>
                 <label class="block text-xs font-semibold mb-1">تعديل زاوية الانحناء (مم)</label>
                 <input id="inpCurveOffset" type="number" step="0.5" min="-30" max="30" value="-2" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]" />
               </div>
@@ -900,6 +907,7 @@
       botD: 60,
       height: 110,
       overlap: 5,
+      glueSide: 'right',
       curveOffset: -2,
       topGap: 0,
       botGap: 0,
@@ -1032,11 +1040,12 @@
         adjL_inner = Math.max(5, adjL_outer - usableH);
       }
 
-      const halfT = adjTheta / 2;
-      // Sample points along outer & inner arcs centered around -PI/2 (pointing up)
-      // Angle goes from -PI/2 - halfT to -PI/2 + halfT
-      const startA = -Math.PI / 2 - halfT;
-      const endA = -Math.PI / 2 + halfT;
+      // Glue tab (overlap) sits on ONE side: the body is centered on -PI/2 and the tab extends past one end
+      const tabTheta = totalTheta > 0 ? adjTheta * (overlapTheta / totalTheta) : 0;
+      const bodyTheta = adjTheta - tabTheta;
+      const glueLeft = state.glueSide === 'left';
+      const startA = -Math.PI / 2 - bodyTheta / 2 - (glueLeft ? tabTheta : 0);
+      const endA = -Math.PI / 2 + bodyTheta / 2 + (glueLeft ? 0 : tabTheta);
 
       const pts = [];
       const steps = 40;
@@ -1520,6 +1529,7 @@ ${shapes}
           state.height = item.height;
           state.hType = item.hType || 'slant';
           state.overlap = item.overlap;
+          state.glueSide = item.glueSide === 'left' ? 'left' : 'right';
           state.curveOffset = item.curveOffset;
           state.topGap = item.topGap || 0;
           state.botGap = item.botGap || 0;
@@ -2119,6 +2129,7 @@ ${shapes}
       document.getElementById('inpWhiteBleed').value = +(state.whiteBleed * mul).toFixed(2);
       document.getElementById('inpPageMargin').value = state.pageMargin;
       document.getElementById('inpLayoutMode').value = state.layoutMode;
+      document.getElementById('selGlueSide').value = state.glueSide || 'right';
 
       document.querySelectorAll('.unit-label').forEach(el => {
         el.textContent = state.unit === 'cm' ? 'سم' : 'مم';
@@ -2145,6 +2156,7 @@ ${shapes}
       state.whiteBleed = Math.max(0, (parseFloat(document.getElementById('inpWhiteBleed').value) || 0) * mul);
       state.pageMargin = Math.max(2, parseFloat(document.getElementById('inpPageMargin').value) || 6);
       state.layoutMode = document.getElementById('inpLayoutMode').value;
+      state.glueSide = document.getElementById('selGlueSide').value === 'left' ? 'left' : 'right';
     }
 
     function switchTab(tabName) {
@@ -2244,7 +2256,7 @@ ${shapes}
       });
 
       // Calculator inputs
-      ['inpTopD', 'inpBotD', 'inpHeight', 'inpOverlap', 'inpCurveOffset', 'inpTopGap', 'inpBotGap', 'inpWhiteBleed', 'inpPageMargin', 'inpLayoutMode'].forEach(id => {
+      ['inpTopD', 'inpBotD', 'inpHeight', 'inpOverlap', 'selGlueSide', 'inpCurveOffset', 'inpTopGap', 'inpBotGap', 'inpWhiteBleed', 'inpPageMargin', 'inpLayoutMode'].forEach(id => {
         document.getElementById(id).addEventListener('input', () => {
           readInputsToState();
           renderCalculator();
@@ -2311,6 +2323,7 @@ ${shapes}
             height: state.height,
             hType: state.hType,
             overlap: state.overlap,
+            glueSide: state.glueSide || 'right',
             curveOffset: state.curveOffset,
             topGap: state.topGap,
             botGap: state.botGap,
