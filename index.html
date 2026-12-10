@@ -1,0 +1,2695 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أبعاد — استوديو قوالب الأكواب والتصميم</title>
+  <meta name="theme-color" content="#0f4185" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="أبعاد" />
+  <link id="appIconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%237c3aed'/%3E%3Cpath d='M58 58h76l-10 86H68L58 58z' fill='none' stroke='white' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M48 58h96M82 36h28l-6 22' fill='none' stroke='white' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="vendor/tailwind.js"></script>
+  <script src="vendor/lucide.min.js"></script>
+  <link href="vendor/fonts.css" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #1a8cff;
+      --accent-hover: #0070e0;
+      --accent-soft: rgba(26, 140, 255, 0.22);
+      --bg-app: #0a3166;
+      --bg-surface: #0f4185;
+      --bg-subtle: #154e9c;
+      --text-main: #ffffff;
+      --text-muted: #bdd6f7;
+      --border-color: #2563b8;
+      --font-family: 'Cairo', 'Tajawal', sans-serif;
+      --base-font-size: 14px;
+    }
+    html.light-theme {
+      --bg-app: #f6f7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f3f9;
+      --text-main: #18181b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+    }
+    html.dark {
+      --bg-app: #0f1117;
+      --bg-surface: #181b24;
+      --bg-subtle: #222633;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #2d3345;
+    }
+    body {
+      font-family: var(--font-family);
+      font-size: var(--base-font-size);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .surface {
+      background-color: var(--bg-surface);
+      border-color: var(--border-color);
+    }
+    .subtle-bg {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-color);
+    }
+    .accent-bg {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+    .accent-bg:hover {
+      background-color: var(--accent-hover);
+    }
+    .accent-text {
+      color: var(--accent);
+    }
+    .accent-soft-bg {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+    .checkerboard {
+      background-color: #f3f1ea;
+      background-image:
+        linear-gradient(45deg, rgba(15, 65, 133, 0.08) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(15, 65, 133, 0.08) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(15, 65, 133, 0.08) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(15, 65, 133, 0.08) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+    input[type="number"]::-webkit-inner-spin-button {
+      opacity: 0.7;
+    }
+    select option { background-color: var(--bg-surface); color: var(--text-main); }
+    .nav-btn.active {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.35); border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row overflow-x-hidden">
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden surface border-b px-4 py-3 flex items-center justify-between sticky top-0 z-30">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl accent-bg flex items-center justify-center shadow-sm">
+        <i data-lucide="cup-soda" class="w-5 h-5"></i>
+      </div>
+      <div>
+        <h1 class="font-extrabold text-base leading-tight brand-title">أبعاد</h1>
+        <p class="text-[11px] text-[var(--text-muted)]">استوديو قوالب الأكواب</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="mobileInstallBtn" class="p-2 rounded-lg accent-bg" title="تثبيت التطبيق">
+        <i data-lucide="download" class="w-4 h-4"></i>
+      </button>
+      <button id="mobileThemeBtn" class="p-2 rounded-lg subtle-bg border" title="تبديل المظهر">
+        <i data-lucide="moon" class="w-4 h-4"></i>
+      </button>
+      <select id="mobileNavSelect" class="subtle-bg border rounded-lg px-2.5 py-1.5 text-xs font-semibold outline-none">
+        <option value="calculator">حاسبة الأكواب</option>
+        <option value="saved">القوالب المحفوظة</option>
+        <option value="advisor">مستشار المقاسات</option>
+        <option value="designer">المصمم الحر</option>
+        <option value="settings">إعدادات المظهر</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Right-Side Sidebar (Desktop) -->
+  <aside class="hidden lg:flex lg:flex-col w-64 shrink-0 surface border-l min-h-screen sticky top-0 h-screen justify-between p-4 z-20">
+    <div class="space-y-6">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 px-2 pt-1">
+        <div class="w-10 h-10 rounded-2xl accent-bg flex items-center justify-center shadow-md">
+          <i data-lucide="cup-soda" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-lg leading-tight brand-title">أبعاد</h1>
+          <p class="text-xs text-[var(--text-muted)]">قوالب الأكواب والتصميم</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="space-y-1.5" id="sidebarNav">
+        <button data-tab="calculator" class="nav-btn active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition">
+          <i data-lucide="ruler" class="w-4 h-4 shrink-0"></i>
+          <span>حاسبة شريط الأكواب</span>
+        </button>
+        <button data-tab="saved" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]">
+          <i data-lucide="bookmark" class="w-4 h-4 shrink-0"></i>
+          <span>القوالب المحفوظة</span>
+          <span id="savedCountBadge" class="mr-auto text-[11px] px-2 py-0.5 rounded-full subtle-bg font-bold">0</span>
+        </button>
+        <button data-tab="advisor" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]">
+          <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+          <span>مستشار المقاسات الذكي</span>
+        </button>
+        <button data-tab="designer" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]">
+          <i data-lucide="pen-tool" class="w-4 h-4 shrink-0"></i>
+          <span>المصمم الحر</span>
+        </button>
+        <button data-tab="settings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]">
+          <i data-lucide="palette" class="w-4 h-4 shrink-0"></i>
+          <span>إعدادات المظهر</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom Quick Controls -->
+    <div class="space-y-2.5 pt-4 border-t border-[var(--border-color)]">
+      <button id="installAppBtn" class="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl accent-bg text-xs font-bold shadow-sm transition">
+        <i data-lucide="smartphone" class="w-4 h-4"></i>
+        <span>تثبيت كتطبيق على الجهاز</span>
+      </button>
+      <button id="desktopThemeBtn" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl subtle-bg border text-xs font-semibold transition hover:opacity-90">
+        <span class="flex items-center gap-2">
+          <i data-lucide="sun-moon" class="w-4 h-4 accent-text"></i>
+          <span id="themeLabel">الوضع الليلي</span>
+        </span>
+        <span class="text-[11px] text-[var(--text-muted)]">تبديل</span>
+      </button>
+      <div class="px-2 text-[11px] text-[var(--text-muted)] leading-relaxed">
+        متوافق مع <strong class="text-[var(--text-main)]">كانفا (300 DPI)</strong> وأجهزة القص <strong class="text-[var(--text-main)]">Skycut C24</strong>.
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 min-w-0 p-4 lg:p-6 max-w-[1440px] mx-auto w-full">
+
+    <!-- ==================== TAB 1: CUP CALCULATOR ==================== -->
+    <section id="tab-calculator" class="tab-panel space-y-5">
+      <!-- Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold">حاسبة شريط الأكواب المائلة</h2>
+          <p class="text-xs text-[var(--text-muted)]">أدخلي مقاسات أي كوب (مخروطي أو ورقي) وسيتم تجهيز ورقة A4 تلقائياً للطباعة أو القص</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="openSaveModalBtn" class="flex items-center gap-2 px-3.5 py-2 rounded-xl surface border text-xs font-bold hover:bg-[var(--bg-subtle)] transition">
+            <i data-lucide="bookmark-plus" class="w-4 h-4 accent-text"></i>
+            <span>حفظ القالب بالاسم</span>
+          </button>
+          <button id="resetCalcBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl surface border text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>إعادة ضبط</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Oz Presets -->
+      <div class="surface border rounded-2xl p-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span class="text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="zap" class="w-3.5 h-3.5 accent-text"></i>
+            مرجعية مقاسات الأونص السريعة (اختياري — يمكنك التعديل بحرية):
+          </span>
+          <div class="flex items-center gap-1.5 subtle-bg border rounded-lg p-0.5 text-xs">
+            <button data-unit="cm" class="unit-btn px-2.5 py-1 rounded-md font-bold accent-bg">سنتيمتر (سم)</button>
+            <button data-unit="mm" class="unit-btn px-2.5 py-1 rounded-md font-semibold text-[var(--text-muted)]">مليمتر (مم)</button>
+          </div>
+        </div>
+        <div id="ozPresetsRow" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Main Grid: Controls + A4 Preview -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+        <!-- Left/Right Inputs Column (5 cols) -->
+        <div class="xl:col-span-5 space-y-4">
+          <!-- Dimensions Card -->
+          <div class="surface border rounded-2xl p-4 space-y-4">
+            <h3 class="font-bold text-sm flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 accent-text"></i>
+              مقاسات الكوب الحرة
+            </h3>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">القطر العلوي (<span class="unit-label">سم</span>)</label>
+                <input id="inpTopD" type="number" step="0.1" min="1" value="9.0" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">القطر السفلي (<span class="unit-label">سم</span>)</label>
+                <input id="inpBotD" type="number" step="0.1" min="1" value="6.0" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-semibold">الطول / الارتفاع (<span class="unit-label">سم</span>)</label>
+                <div class="flex items-center gap-1 text-[11px] subtle-bg border rounded-lg p-0.5">
+                  <button data-htype="slant" class="htype-btn px-2 py-0.5 rounded font-bold accent-bg">طول مائل (الجنب)</button>
+                  <button data-htype="vertical" class="htype-btn px-2 py-0.5 rounded font-semibold text-[var(--text-muted)]">ارتفاع عمودي</button>
+                </div>
+              </div>
+              <input id="inpHeight" type="number" step="0.1" min="1" value="11.0" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+            </div>
+          </div>
+
+          <!-- Strip Adjustments Card -->
+          <div class="surface border rounded-2xl p-4 space-y-4">
+            <h3 class="font-bold text-sm flex items-center gap-2">
+              <i data-lucide="wrench" class="w-4 h-4 accent-text"></i>
+              ضبط الشريط وزاوية الانحناء
+            </h3>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">زيادة اللصق (<span class="unit-label">سم</span>)</label>
+                <input id="inpOverlap" type="number" step="0.1" min="0" value="0.5" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">تعديل زاوية الانحناء (مم)</label>
+                <input id="inpCurveOffset" type="number" step="0.5" min="-30" max="30" value="-2" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">فراغ أعلى الكوب (<span class="unit-label">سم</span>)</label>
+                <input id="inpTopGap" type="number" step="0.1" min="0" value="0.0" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">فراغ أسفل الكوب (<span class="unit-label">سم</span>)</label>
+                <input id="inpBotGap" type="number" step="0.1" min="0" value="0.0" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">إطار أبيض حول خط القص (<span class="unit-label">سم</span>)</label>
+                <input id="inpWhiteBleed" type="number" step="0.1" min="0" max="30" value="0.5" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">حاشية الورقة الخارجية (مم)</label>
+                <input id="inpPageMargin" type="number" step="1" min="2" max="25" value="6" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+              </div>
+              <div class="col-span-2">
+                <label class="block text-xs font-semibold mb-1">ترتيب ورقة A4</label>
+                <select id="inpLayoutMode" class="w-full subtle-bg border rounded-xl px-3 py-2 text-xs font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]">
+                  <option value="auto">تلقائي (أقصى عدد في الورقة)</option>
+                  <option value="single">قالب واحد فقط في الورقة</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Export Settings Card -->
+          <div class="surface border rounded-2xl p-4 space-y-3.5">
+            <h3 class="font-bold text-sm flex items-center gap-2">
+              <i data-lucide="download" class="w-4 h-4 accent-text"></i>
+              التصدير الاحترافي (A4 — 300 DPI + SVG)
+            </h3>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">نمط صورة PNG (بدقة 300 DPI):</label>
+              <div class="grid grid-cols-1 gap-1.5" id="pngModeGroup">
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl subtle-bg border cursor-pointer hover:border-[var(--accent)] transition">
+                  <input type="radio" name="pngMode" value="canva_mask" class="accent-[var(--accent)]" />
+                  <div class="text-xs">
+                    <span class="font-bold block">خلفية بيضاء والوسط مفرّغ شفاف (لكانفا)</span>
+                    <span class="text-[11px] text-[var(--text-muted)]">تضعين التصميم خلف القالب في كانفا ليظهر من الوسط</span>
+                  </div>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl subtle-bg border cursor-pointer hover:border-[var(--accent)] transition">
+                  <input type="radio" name="pngMode" value="white_frame_transparent" checked class="accent-[var(--accent)]" />
+                  <div class="text-xs">
+                    <span class="font-bold block">إطار أبيض (0.5 سم) خلف الخط الأسود — والداخل والخارج شفاف</span>
+                    <span class="text-[11px] text-[var(--text-muted)]">إطار أبيض خارجي حول الخط الأسود دون المساس بمقاس القالب</span>
+                  </div>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl subtle-bg border cursor-pointer hover:border-[var(--accent)] transition">
+                  <input type="radio" name="pngMode" value="white_on_transparent" class="accent-[var(--accent)]" />
+                  <div class="text-xs">
+                    <span class="font-bold block">قالب أبيض كامل + إطار خارجي على خلفية شفافة</span>
+                    <span class="text-[11px] text-[var(--text-muted)]">الشريط أبيض مع الإطار الخارجي والباقي شفاف</span>
+                  </div>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl subtle-bg border cursor-pointer hover:border-[var(--accent)] transition">
+                  <input type="radio" name="pngMode" value="outline_only" class="accent-[var(--accent)]" />
+                  <div class="text-xs">
+                    <span class="font-bold block">خطوط قص رفيعة فقط</span>
+                    <span class="text-[11px] text-[var(--text-muted)]">خط تحديد رفيع أسود على شفاف للطباعة أو المعاينة</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div id="exportButtonsWrap" class="space-y-2 pt-1"></div>
+          </div>
+        </div>
+
+        <!-- Live A4 Preview Column (7 cols) -->
+        <div class="xl:col-span-7 space-y-4">
+          <!-- Metrics Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="surface border rounded-xl p-3">
+              <div class="text-[11px] text-[var(--text-muted)]">القوس العلوي + اللصق</div>
+              <div id="statTopArc" class="text-sm font-extrabold mt-0.5">—</div>
+            </div>
+            <div class="surface border rounded-xl p-3">
+              <div class="text-[11px] text-[var(--text-muted)]">القوس السفلي + اللصق</div>
+              <div id="statBotArc" class="text-sm font-extrabold mt-0.5">—</div>
+            </div>
+            <div class="surface border rounded-xl p-3">
+              <div class="text-[11px] text-[var(--text-muted)]">زاوية الانحناء</div>
+              <div id="statAngle" class="text-sm font-extrabold mt-0.5">—</div>
+            </div>
+            <div class="surface border rounded-xl p-3">
+              <div class="text-[11px] text-[var(--text-muted)]">ترتيب ورقة A4</div>
+              <div id="statPacking" class="text-sm font-extrabold accent-text mt-0.5">—</div>
+            </div>
+          </div>
+
+          <!-- A4 Preview Canvas Container -->
+          <div class="surface border rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold">معاينة ورقة A4 التلقائية (21 × 29.7 سم)</span>
+                <span id="sheetStatusPill" class="text-[11px] px-2.5 py-0.5 rounded-full accent-soft-bg font-bold">ورقة واحدة</span>
+              </div>
+              <div id="sheetSelectorBtns" class="flex items-center gap-1.5"></div>
+            </div>
+
+            <!-- Move & Rotate Controls for Cup on A4 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl subtle-bg border text-xs">
+              <div class="flex items-center gap-1">
+                <span class="font-bold text-[11px] ml-1">تحريك القالب (أو اسحبيه):</span>
+                <button id="cupMoveRightBtn" class="px-2 py-1 rounded-lg surface border hover:border-[var(--accent)] font-bold" title="يمين">→</button>
+                <button id="cupMoveUpBtn" class="px-2 py-1 rounded-lg surface border hover:border-[var(--accent)] font-bold" title="فوق">↑</button>
+                <button id="cupMoveDownBtn" class="px-2 py-1 rounded-lg surface border hover:border-[var(--accent)] font-bold" title="تحت">↓</button>
+                <button id="cupMoveLeftBtn" class="px-2 py-1 rounded-lg surface border hover:border-[var(--accent)] font-bold" title="يسار">←</button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-[11px]">لف/تدوير:</span>
+                <button id="cupRotMinusBtn" class="px-2 py-1 rounded-lg surface border font-bold">-15°</button>
+                <input id="cupRotRange" type="range" min="-180" max="180" value="0" class="w-20 accent-[var(--accent)]" />
+                <button id="cupRotPlusBtn" class="px-2 py-1 rounded-lg surface border font-bold">+15°</button>
+                <span id="cupRotVal" class="text-[11px] font-bold w-9 text-center">0°</span>
+                <button id="cupResetPosBtn" class="px-2 py-1 rounded-lg accent-soft-bg font-bold text-[11px]">توسيط</button>
+              </div>
+            </div>
+
+            <div class="checkerboard rounded-xl border border-[var(--border-color)] p-4 flex items-center justify-center min-h-[420px] overflow-auto">
+              <div id="a4PreviewContainer" class="shadow-xl cursor-grab active:cursor-grabbing select-none touch-none"></div>
+            </div>
+
+            <div id="splitNotice" class="hidden text-xs p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 flex items-start gap-2">
+              <i data-lucide="scissors" class="w-4 h-4 shrink-0 mt-0.5"></i>
+              <span>القالب أكبر من مقاس ورقة A4 الواحدة، لذلك تم تقسيمه تلقائياً إلى ورقتين مع علامات تجميع، ويمكنك حفظ كل ورقة لحالها من أزرار التصدير.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SAVED TEMPLATES ==================== -->
+    <section id="tab-saved" class="tab-panel hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold">القوالب المحفوظة</h2>
+          <p class="text-xs text-[var(--text-muted)]">احفظي مقاسات عملائكِ وأكوابكِ المفضلة بالاسم للرجوع إليها بضغطة واحدة</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="savedSearchInput" type="text" placeholder="ابحثي باسم القالب..." class="surface border rounded-xl px-3.5 py-2 text-xs outline-none focus:ring-2 focus:ring-[var(--accent)] w-52" />
+        </div>
+      </div>
+
+      <div id="savedTemplatesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: SMART SIZE ADVISOR ==================== -->
+    <section id="tab-advisor" class="tab-panel hidden space-y-5">
+      <div>
+        <h2 class="text-xl font-extrabold">مستشار المقاسات الذكي</h2>
+        <p class="text-xs text-[var(--text-muted)]">اختاري نوع الكوب أو السعة لتحصلي على المقاس المقترح، نوع الورق المناسب، وإعدادات القص المثالية</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 surface border rounded-2xl p-4 space-y-4">
+          <h3 class="font-bold text-sm">حددي مواصفات المشروع</h3>
+          <div>
+            <label class="block text-xs font-semibold mb-1.5">نوع الاستخدام / الكوب:</label>
+            <select id="advCupType" class="w-full subtle-bg border rounded-xl px-3 py-2 text-xs font-bold outline-none">
+              <option value="hot_coffee">كوب قهوة ساخنة (ورقي)</option>
+              <option value="iced_coffee">كوب آيس كوفي / عصير (بلاستيك مخروطي)</option>
+              <option value="mini_tasting">كوب توزيعات / تذوق صغير</option>
+              <option value="sleeve">جراب / حزام يد للكوب (Sleeve)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1.5">السعة التقريبية:</label>
+            <select id="advVolume" class="w-full subtle-bg border rounded-xl px-3 py-2 text-xs font-bold outline-none">
+              <option value="4">4 أونص (حوالي 120 مل)</option>
+              <option value="6">6 أونص (حوالي 180 مل)</option>
+              <option value="8" selected>8 أونص (حوالي 240 مل)</option>
+              <option value="12">12 أونص (حوالي 355 مل)</option>
+              <option value="16">16 أونص (حوالي 475 مل)</option>
+              <option value="20">20 أونص (حوالي 590 مل)</option>
+              <option value="22">22 أونص (حوالي 650 مل)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1.5">الخامة المستخدمة في القص:</label>
+            <select id="advMaterial" class="w-full subtle-bg border rounded-xl px-3 py-2 text-xs font-bold outline-none">
+              <option value="sticker_vinyl">ستيكر فينيل لاصق</option>
+              <option value="photo_paper">ورق فوتو لامع / مطفي (180–230 جم)</option>
+              <option value="cardstock">ورق مقوى / كاردستوك (250–300 جم)</option>
+            </select>
+          </div>
+          <button id="applyAdvisorBtn" class="w-full py-2.5 rounded-xl accent-bg text-xs font-bold transition shadow-sm">
+            تطبيق المقاس المقترح في الحاسبة
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 surface border rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm flex items-center gap-2">
+              <i data-lucide="lightbulb" class="w-4 h-4 accent-text"></i>
+              توصية المستشار الذكي
+            </h3>
+            <span id="advBadge" class="text-[11px] px-2.5 py-0.5 rounded-full accent-soft-bg font-bold">جاهز</span>
+          </div>
+          <div id="advisorResultBox" class="space-y-3 text-xs leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: FREEFORM DESIGNER ==================== -->
+    <section id="tab-designer" class="tab-panel hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold">المصمم الحر — البناء بالأشكال والتحكم بكل جزء</h2>
+          <p class="text-xs text-[var(--text-muted)]">أضيفي أي شكل (مستطيل، دائرة، قوس، مثلث، نجمة، ثقب، خط ثني) وعدّلي كل زاوية ونقطة بحرية، ثم صدّري A4</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="desSaveDesignBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl surface border text-xs font-bold hover:bg-[var(--bg-subtle)] transition">
+            <i data-lucide="bookmark-plus" class="w-4 h-4 accent-text"></i>
+            <span>حفظ التصميم</span>
+          </button>
+          <button id="desUndoBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl surface border text-xs font-bold hover:bg-[var(--bg-subtle)] disabled:opacity-40 transition" title="تراجع عن آخر خطوة">
+            <i data-lucide="undo-2" class="w-4 h-4 accent-text"></i>
+            <span>تراجع</span>
+          </button>
+          <button id="desExportPngBtn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl accent-bg text-xs font-bold shadow-sm">
+            <i data-lucide="image" class="w-4 h-4"></i>
+            <span>تصدير PNG (300 DPI)</span>
+          </button>
+          <button id="desExportSvgBtn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl surface border text-xs font-bold hover:bg-[var(--bg-subtle)]">
+            <i data-lucide="file-code" class="w-4 h-4 accent-text"></i>
+            <span>تصدير قص SVG</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        <!-- Designer Controls (5 cols) -->
+        <div class="xl:col-span-5 space-y-3.5">
+
+          <!-- 1. Shape Builder Library -->
+          <div class="surface border rounded-2xl p-4 space-y-3">
+            <h3 class="font-bold text-sm flex items-center gap-2">
+              <i data-lucide="shapes" class="w-4 h-4 accent-text"></i>
+              1. إضافة الأشكال والقوالب الجاهزة
+            </h3>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button data-add-shape="rect" class="add-shape-btn flex flex-col items-center gap-1 p-2 rounded-xl subtle-bg border hover:border-[var(--accent)] text-[11px] font-bold transition">
+                <i data-lucide="square" class="w-4 h-4 accent-text"></i>
+                <span>مستطيل</span>
+              </button>
+              <button data-add-shape="ellipse" class="add-shape-btn flex flex-col items-center gap-1 p-2 rounded-xl subtle-bg border hover:border-[var(--accent)] text-[11px] font-bold transition">
+                <i data-lucide="circle" class="w-4 h-4 accent-text"></i>
+                <span>دائرة</span>
+              </button>
+              <button data-add-shape="arch" class="add-shape-btn flex flex-col items-center gap-1 p-2 rounded-xl subtle-bg border hover:border-[var(--accent)] text-[11px] font-bold transition">
+                <i data-lucide="door-open" class="w-4 h-4 accent-text"></i>
+                <span>قوس</span>
+              </button>
+              <button data-add-shape="triangle" class="add-shape-btn flex flex-col items-center gap-1 p-2 rounded-xl subtle-bg border hover:border-[var(--accent)] text-[11px] font-bold transition">
+                <i data-lucide="triangle" class="w-4 h-4 accent-text"></i>
+                <span>مثلث</span>
+              </button>
+              <button data-add-shape="star" class="add-shape-btn flex flex-col items-center gap-1 p-2 rounded-xl subtle-bg border hover:border-[var(--accent)] text-[11px] font-bold transition">
+                <i data-lucide="star" class="w-4 h-4 accent-text"></i>
+                <span>نجمة/مضلع</span>
+              </button>
+              <button data-add-shape="hole" class="add-shape-btn flex flex-col items-center gap-1 p-2 rounded-xl subtle-bg border hover:border-[var(--accent)] text-[11px] font-bold transition">
+                <i data-lucide="circle-dot" class="w-4 h-4 text-rose-500"></i>
+                <span>ثقب 3 مم</span>
+              </button>
+              <button data-add-shape="line" class="add-shape-btn flex flex-col items-center gap-1 p-2 rounded-xl subtle-bg border hover:border-[var(--accent)] text-[11px] font-bold transition">
+                <i data-lucide="minus" class="w-4 h-4 text-sky-500"></i>
+                <span>خط قص/ثني</span>
+              </button>
+              <button id="desPresetArchBtn" class="flex flex-col items-center gap-1 p-2 rounded-xl accent-soft-bg border border-[var(--accent)]/30 text-[11px] font-bold transition">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>قوس+فتحتين</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button id="desPresetCupBtn" class="px-2.5 py-1.5 rounded-lg accent-bg text-[11px] font-bold shadow-sm">+ إدراج قالب الكوب الحالي</button>
+              <button id="desPresetEnvBtn" class="px-2.5 py-1.5 rounded-lg subtle-bg border text-[11px] font-bold hover:border-[var(--accent)]">+ قالب ظرف هدايا</button>
+            </div>
+          </div>
+
+          <!-- 2. Selected Shape / Part Inspector -->
+          <div id="desInspectorCard" class="surface border rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-sm flex items-center gap-2">
+                <i data-lucide="sliders" class="w-4 h-4 accent-text"></i>
+                2. التحكم بأجزاء الشكل المحدد
+              </h3>
+              <span id="desSelectedLabel" class="text-[11px] px-2 py-0.5 rounded-full accent-soft-bg font-bold">لا يوجد تحديد</span>
+            </div>
+
+            <div id="desNoSelectionHint" class="text-xs text-[var(--text-muted)] py-2">
+              اضغطي على أي شكل أو نص في ورقة A4 لتعديل أبعاده، زواياه، نقاطه، أو لونه.
+            </div>
+
+            <div id="desInspectorBody" class="hidden space-y-3">
+              <!-- Quick Mode & Edit Points -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="desTogglePointsBtn" class="flex-1 py-1.5 px-2.5 rounded-xl border text-xs font-bold subtle-bg hover:border-[var(--accent)] transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="waypoints" class="w-3.5 h-3.5 accent-text"></i>
+                  <span>تعديل النقاط الحر</span>
+                </button>
+                <button id="desDuplicateBtn" class="py-1.5 px-2.5 rounded-xl subtle-bg border text-xs font-bold" title="تكرار">تكرار</button>
+                <button id="desCenterBtn" class="py-1.5 px-2.5 rounded-xl subtle-bg border text-xs font-bold" title="توسيط">توسيط</button>
+                <button id="desDeleteSelBtn" class="py-1.5 px-2.5 rounded-xl bg-rose-500/10 text-rose-600 text-xs font-bold">حذف</button>
+              </div>
+
+              <!-- Quick Nudge & Rotate -->
+              <div class="flex flex-wrap items-center justify-between gap-1.5 p-2 rounded-xl subtle-bg border text-xs">
+                <div class="flex items-center gap-1">
+                  <span class="text-[10px] font-bold text-[var(--text-muted)]">تحريك:</span>
+                  <button id="desNudgeR" class="px-2 py-0.5 rounded surface border font-bold">→</button>
+                  <button id="desNudgeU" class="px-2 py-0.5 rounded surface border font-bold">↑</button>
+                  <button id="desNudgeD" class="px-2 py-0.5 rounded surface border font-bold">↓</button>
+                  <button id="desNudgeL" class="px-2 py-0.5 rounded surface border font-bold">←</button>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="text-[10px] font-bold text-[var(--text-muted)]">لف:</span>
+                  <button id="desRotM" class="px-1.5 py-0.5 rounded surface border font-bold">-15°</button>
+                  <button id="desRotP" class="px-1.5 py-0.5 rounded surface border font-bold">+15°</button>
+                  <button id="desRot90" class="px-1.5 py-0.5 rounded surface border font-bold">90°</button>
+                </div>
+              </div>
+
+              <!-- Position, Size, Rotation -->
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[10px] text-[var(--text-muted)] font-bold">X (مم)</label>
+                  <input id="inspX" type="number" step="0.5" class="w-full subtle-bg border rounded-lg px-2 py-1 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-[var(--text-muted)] font-bold">Y (مم)</label>
+                  <input id="inspY" type="number" step="0.5" class="w-full subtle-bg border rounded-lg px-2 py-1 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-[var(--text-muted)] font-bold">الدوران (°)</label>
+                  <input id="inspRot" type="number" step="1" min="-360" max="360" class="w-full subtle-bg border rounded-lg px-2 py-1 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-[var(--text-muted)] font-bold">العرض (مم)</label>
+                  <input id="inspW" type="number" step="0.5" min="1" class="w-full subtle-bg border rounded-lg px-2 py-1 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-[var(--text-muted)] font-bold">الارتفاع (مم)</label>
+                  <input id="inspH" type="number" step="0.5" min="1" class="w-full subtle-bg border rounded-lg px-2 py-1 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-[var(--text-muted)] font-bold">سمك الحد (مم)</label>
+                  <input id="inspStrokeW" type="number" step="0.1" min="0" max="5" class="w-full subtle-bg border rounded-lg px-2 py-1 text-xs font-bold" />
+                </div>
+              </div>
+
+              <!-- Rect Per-Corner Radius Controls -->
+              <div id="inspRectCorners" class="hidden p-2.5 rounded-xl subtle-bg border space-y-2">
+                <div class="text-[11px] font-bold">تدوير كل زاوية لحالها (مم):</div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  <div>
+                    <label class="block text-[10px] text-[var(--text-muted)]">أعلى يمين</label>
+                    <input id="inspRtr" type="number" min="0" step="1" class="w-full surface border rounded px-1.5 py-1 text-xs font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-[var(--text-muted)]">أعلى يسار</label>
+                    <input id="inspRtl" type="number" min="0" step="1" class="w-full surface border rounded px-1.5 py-1 text-xs font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-[var(--text-muted)]">أسفل يمين</label>
+                    <input id="inspRbr" type="number" min="0" step="1" class="w-full surface border rounded px-1.5 py-1 text-xs font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-[var(--text-muted)]">أسفل يسار</label>
+                    <input id="inspRbl" type="number" min="0" step="1" class="w-full surface border rounded px-1.5 py-1 text-xs font-bold" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Arch Specific -->
+              <div id="inspArchParts" class="hidden p-2.5 rounded-xl subtle-bg border space-y-1.5">
+                <label class="block text-[11px] font-bold">انحناء قمة القوس (%): <span id="inspArchCurveVal">50</span>%</label>
+                <input id="inspArchCurve" type="range" min="10" max="100" value="50" class="w-full accent-[var(--accent)]" />
+              </div>
+
+              <!-- Triangle Specific -->
+              <div id="inspTriParts" class="hidden p-2.5 rounded-xl subtle-bg border space-y-1.5">
+                <label class="block text-[11px] font-bold">إزاحة الرأس العلوي (%): <span id="inspTriApexVal">50</span>%</label>
+                <input id="inspTriApex" type="range" min="0" max="100" value="50" class="w-full accent-[var(--accent)]" />
+              </div>
+
+              <!-- Star / Polygon Specific -->
+              <div id="inspStarParts" class="hidden p-2.5 rounded-xl subtle-bg border grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold">عدد الرؤوس (3–12)</label>
+                  <input id="inspStarPoints" type="number" min="3" max="12" value="5" class="w-full surface border rounded px-2 py-1 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold">عمق النجمة (%)</label>
+                  <input id="inspStarInner" type="number" min="20" max="95" value="45" class="w-full surface border rounded px-2 py-1 text-xs font-bold" />
+                </div>
+              </div>
+
+              <!-- Line / Cut-Fold Role -->
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] text-[var(--text-muted)] font-bold">نمط القص / الخط</label>
+                  <select id="inspRole" class="w-full subtle-bg border rounded-lg px-2 py-1.5 text-xs font-bold">
+                    <option value="cut">خط قص خارجي (متصل)</option>
+                    <option value="hole">ثقب / تفريغ (أحمر)</option>
+                    <option value="fold">خط ثني / طي (متقطع)</option>
+                    <option value="fill">شكل ملوّن</option>
+                  </select>
+                </div>
+                <div class="flex items-end gap-1.5">
+                  <div class="flex-1">
+                    <label class="block text-[10px] text-[var(--text-muted)] font-bold">لون التعبئة</label>
+                    <input id="inspFill" type="color" value="#ffffff" class="w-full h-8 rounded cursor-pointer bg-transparent" />
+                  </div>
+                  <div class="flex-1">
+                    <label class="block text-[10px] text-[var(--text-muted)] font-bold">لون الحد</label>
+                    <input id="inspStroke" type="color" value="#18181b" class="w-full h-8 rounded cursor-pointer bg-transparent" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Text edit if text -->
+              <div id="inspTextParts" class="hidden">
+                <label class="block text-[10px] text-[var(--text-muted)] font-bold mb-1">تعديل النص</label>
+                <input id="inspTextContent" type="text" class="w-full subtle-bg border rounded-lg px-2.5 py-1.5 text-xs font-bold" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Text & Image Import + Layers -->
+          <div class="surface border rounded-2xl p-4 space-y-3">
+            <h3 class="font-bold text-sm">3. إضافة نص أو صورة والطبقات</h3>
+            <div class="flex gap-2">
+              <input id="desTextInput" type="text" placeholder="اكتبي عبارة مثل: قهوة المساء..." class="flex-1 subtle-bg border rounded-xl px-3 py-2 text-xs outline-none" />
+              <button id="desAddTextBtn" class="px-3.5 py-2 rounded-xl accent-bg text-xs font-bold shrink-0">إضافة نص</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="desTextColor" type="color" value="#18181b" class="w-10 h-8 rounded-lg cursor-pointer bg-transparent" title="لون النص" />
+              <input id="desTextSize" type="number" min="4" max="40" value="10" class="w-20 subtle-bg border rounded-lg px-2 py-1.5 text-xs font-bold" title="حجم النص" />
+              <label class="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl border border-dashed border-[var(--border-color)] hover:border-[var(--accent)] cursor-pointer text-xs font-bold">
+                <i data-lucide="image-plus" class="w-4 h-4 accent-text"></i>
+                <span>استيراد صورة</span>
+                <input id="desImageUpload" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <div id="desLayersList" class="space-y-1.5 max-h-40 overflow-y-auto pt-1"></div>
+          </div>
+        </div>
+
+        <!-- Designer Canvas (7 cols) -->
+        <div class="xl:col-span-7 surface border rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold">ورقة A4 حرة — اسحبي أي شكل أو مقبض زاوية أو نقطة لتشكيله</span>
+            <div class="flex items-center gap-3">
+              <button id="desClearLayersBtn" class="text-xs text-rose-500 font-semibold hover:underline">مسح الكل</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl subtle-bg border text-[11px]" id="desStyleModeGroup">
+            <button data-des-mode="outline_only" class="des-mode-btn flex-1 py-1.5 px-2 rounded-lg font-bold accent-bg">خطوط قص وتصميم</button>
+            <button data-des-mode="canva_mask" class="des-mode-btn flex-1 py-1.5 px-2 rounded-lg font-semibold text-[var(--text-muted)]">وسط مفرّغ شفاف (لكانفا)</button>
+            <button data-des-mode="white_on_transparent" class="des-mode-btn flex-1 py-1.5 px-2 rounded-lg font-semibold text-[var(--text-muted)]">قالب أبيض على شفاف</button>
+          </div>
+          <div class="checkerboard rounded-xl border border-[var(--border-color)] p-4 flex items-center justify-center overflow-auto">
+            <svg id="designerSvg" viewBox="0 0 210 297" class="w-full max-w-[460px] shadow-xl rounded-sm select-none touch-none" style="aspect-ratio: 210 / 297;"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: APPEARANCE SETTINGS ==================== -->
+    <section id="tab-settings" class="tab-panel hidden space-y-5">
+      <div>
+        <h2 class="text-xl font-extrabold">إعدادات المظهر والتخصيص</h2>
+        <p class="text-xs text-[var(--text-muted)]">خصصي اسم البرنامج، الخط العربي، الألوان، وحجم الخط بما يناسب ذوقك</p>
+      </div>
+
+      <div class="surface border rounded-2xl p-5 max-w-2xl space-y-5">
+        <div>
+          <label class="block text-xs font-bold mb-1.5">اسم البرنامج / المتجر</label>
+          <input id="setBrandName" type="text" value="أبعاد" class="w-full subtle-bg border rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold mb-1.5">الخط العربي</label>
+            <select id="setFontFamily" class="w-full subtle-bg border rounded-xl px-3 py-2.5 text-xs font-bold outline-none">
+              <option value="'Cairo', sans-serif">Cairo (كايرو — عصري وواضح)</option>
+              <option value="'Tajawal', sans-serif">Tajawal (تجوال — ناعم وأنيق)</option>
+              <option value="'IBM Plex Sans Arabic', sans-serif">IBM Plex Arabic (هندسي مرتب)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5">حجم الخط الأساسي</label>
+            <select id="setFontSize" class="w-full subtle-bg border rounded-xl px-3 py-2.5 text-xs font-bold outline-none">
+              <option value="13px">صغير (13px)</option>
+              <option value="14px" selected>متوسط مريح (14px)</option>
+              <option value="16px">كبير واضح (16px)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-2">اللون الرئيسي للواجهة</label>
+          <div class="flex flex-wrap gap-2.5" id="accentPalette">
+            <button data-color="#1a8cff" data-hover="#0070e0" class="w-9 h-9 rounded-full bg-[#1a8cff] ring-2 ring-offset-2 ring-[#1a8cff]"></button>
+            <button data-color="#7c3aed" data-hover="#6d28d9" class="w-9 h-9 rounded-full bg-[#7c3aed]"></button>
+            <button data-color="#ec4899" data-hover="#db2777" class="w-9 h-9 rounded-full bg-[#ec4899]"></button>
+            <button data-color="#0ea5e9" data-hover="#0284c7" class="w-9 h-9 rounded-full bg-[#0ea5e9]"></button>
+            <button data-color="#10b981" data-hover="#059669" class="w-9 h-9 rounded-full bg-[#10b981]"></button>
+            <button data-color="#f59e0b" data-hover="#d97706" class="w-9 h-9 rounded-full bg-[#f59e0b]"></button>
+            <button data-color="#334155" data-hover="#1e293b" class="w-9 h-9 rounded-full bg-[#334155]"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Save Template Modal -->
+  <div id="saveModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="surface border rounded-2xl p-5 w-full max-w-md space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base">حفظ القالب بالاسم</h3>
+        <button id="closeSaveModalBtn" class="p-1.5 rounded-lg hover:bg-[var(--bg-subtle)]">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1.5">اسم القالب (مثلاً: كوب آيس كوفي 12 أونص — عميل سارة)</label>
+        <input id="saveTemplateName" type="text" placeholder="اكتبي اسم القالب هنا..." class="w-full subtle-bg border rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="cancelSaveModalBtn" class="px-4 py-2 rounded-xl subtle-bg text-xs font-bold">إلغاء</button>
+        <button id="confirmSaveModalBtn" class="px-5 py-2 rounded-xl accent-bg text-xs font-bold">حفظ الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install App Guide Modal -->
+  <div id="installModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="surface border rounded-2xl p-5 w-full max-w-md space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base flex items-center gap-2">
+          <i data-lucide="smartphone" class="w-5 h-5 accent-text"></i>
+          <span>تثبيت «أبعاد» كتطبيق على كل الأجهزة</span>
+        </h3>
+        <button id="closeInstallModalBtn" class="p-1.5 rounded-lg hover:bg-[var(--bg-subtle)]">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="space-y-2.5 text-xs leading-relaxed">
+        <div class="p-3 rounded-xl subtle-bg border">
+          <div class="font-bold mb-0.5">📱 الآيفون والآيباد (Safari):</div>
+          <div class="text-[var(--text-muted)]">افتحي الرابط في متصفح <strong>Safari</strong> ← اضغطي زر <strong>المشاركة</strong> بالأسفل ← اختاري <strong>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</strong>.</div>
+        </div>
+        <div class="p-3 rounded-xl subtle-bg border">
+          <div class="font-bold mb-0.5">🤖 الأندرويد (Chrome):</div>
+          <div class="text-[var(--text-muted)]">افتحي الرابط في <strong>Chrome</strong> ← اضغطي قائمة (<strong>⋮</strong>) بالأعلى ← اختاري <strong>تثبيت التطبيق (Install app)</strong>.</div>
+        </div>
+        <div class="p-3 rounded-xl subtle-bg border">
+          <div class="font-bold mb-0.5">💻 الكمبيوتر (ويندوز وماك):</div>
+          <div class="text-[var(--text-muted)]">من متصفح <strong>Chrome</strong> أو <strong>Edge</strong> اضغطي أيقونة التثبيت في شريط العنوان أو القائمة (<strong>⋮</strong>) ← <strong>تثبيت كتطبيق / إنشاء اختصار</strong>.</div>
+        </div>
+      </div>
+      <div class="flex justify-end">
+        <button id="okInstallModalBtn" class="px-5 py-2 rounded-xl accent-bg text-xs font-bold">فهمت، شكراً</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-zinc-900 text-white text-xs font-bold shadow-xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg">تم الحفظ بنجاح</span>
+  </div>
+
+  <script>
+    // ==================== STATE & CONSTANTS ====================
+    const A4_W_MM = 210;
+    const A4_H_MM = 297;
+    const DPI_300_W = 2480;
+    const DPI_300_H = 3508;
+
+    const OZ_PRESETS = [
+      { oz: '4oz', label: '4 أونص', topD: 6.2, botD: 4.5, h: 6.2 },
+      { oz: '6oz', label: '6 أونص', topD: 7.0, botD: 5.0, h: 7.5 },
+      { oz: '8oz', label: '8 أونص', topD: 8.0, botD: 5.5, h: 9.2 },
+      { oz: '10oz', label: '10 أونص', topD: 8.5, botD: 5.8, h: 10.2 },
+      { oz: '12oz', label: '12 أونص', topD: 9.0, botD: 6.0, h: 11.0 },
+      { oz: '16oz', label: '16 أونص', topD: 9.0, botD: 6.0, h: 13.5 },
+      { oz: '20oz', label: '20 أونص', topD: 9.5, botD: 6.2, h: 15.0 },
+      { oz: '22oz', label: '22 أونص', topD: 9.8, botD: 6.5, h: 16.5 }
+    ];
+
+    const DEFAULT_SAVED = [
+      { id: 'def-1', name: 'كوب قهوة 12 أونص قياسي', topD: 90, botD: 60, height: 110, hType: 'slant', overlap: 5, curveOffset: -2, topGap: 0, botGap: 0, pageMargin: 6, createdAt: 'افتراضي' },
+      { id: 'def-2', name: 'كوب إسبريسو صغير 4 أونص', topD: 62, botD: 45, height: 62, hType: 'slant', overlap: 5, curveOffset: -2, topGap: 0, botGap: 0, pageMargin: 6, createdAt: 'افتراضي' }
+    ];
+
+    const state = {
+      unit: 'cm',
+      hType: 'slant',
+      // internally stored in mm
+      topD: 90,
+      botD: 60,
+      height: 110,
+      overlap: 5,
+      curveOffset: -2,
+      topGap: 0,
+      botGap: 0,
+      whiteBleed: 5,
+      pageMargin: 6,
+      layoutMode: 'auto',
+      pngMode: 'white_frame_transparent',
+      activeSheetIndex: 0,
+      cupOffsetX: 0,
+      cupOffsetY: 0,
+      cupCustomRot: 0,
+      savedTemplates: [],
+      designer: {
+        selectedId: null,
+        editPointsMode: false,
+        viewMode: 'outline_only',
+        history: [],
+        layers: [
+          { id: 'init-arch', kind: 'arch', name: 'قوس تزيين', x: 105, y: 148.5, w: 120, h: 140, rot: 0, archCurve: 50, role: 'cut', fill: 'none', stroke: '#18181b', strokeW: 0.45 },
+          { id: 'init-h1', kind: 'hole', name: 'فتحة يمين (3 مم)', x: 82.5, y: 105.5, w: 3, h: 3, rot: 0, role: 'hole', fill: 'none', stroke: '#ef4444', strokeW: 0.35 },
+          { id: 'init-h2', kind: 'hole', name: 'فتحة يسار (3 مم)', x: 127.5, y: 105.5, w: 3, h: 3, rot: 0, role: 'hole', fill: 'none', stroke: '#ef4444', strokeW: 0.35 }
+        ]
+      },
+      settings: {
+        themeMode: 'royal',
+        dark: false,
+        brandName: 'أبعاد',
+        fontFamily: "'Cairo', sans-serif",
+        fontSize: '14px',
+        accent: '#1a8cff',
+        accentHover: '#0070e0'
+      }
+    };
+
+    // ==================== STORAGE HELPERS ====================
+    function loadStorage() {
+      try {
+        const s = localStorage.getItem('abaad_cup_saved_v1');
+        state.savedTemplates = s ? JSON.parse(s) : [...DEFAULT_SAVED];
+        const st = localStorage.getItem('abaad_cup_settings_v1');
+        if (st) Object.assign(state.settings, JSON.parse(st));
+      } catch (e) {
+        state.savedTemplates = [...DEFAULT_SAVED];
+      }
+    }
+    function saveTemplatesStorage() {
+      try { localStorage.setItem('abaad_cup_saved_v1', JSON.stringify(state.savedTemplates)); } catch (e) {}
+      updateSavedBadge();
+    }
+    function saveSettingsStorage() {
+      try { localStorage.setItem('abaad_cup_settings_v1', JSON.stringify(state.settings)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        t.classList.add('hidden');
+        t.classList.remove('flex');
+      }, 2600);
+    }
+
+    // ==================== CUP WRAP GEOMETRY MATH ====================
+    function computeCupGeometry() {
+      const topD = Math.max(10, state.topD);
+      const botD = Math.max(10, Math.min(topD, state.botD)); // ensure top >= bot
+      const rTop = topD / 2;
+      const rBot = botD / 2;
+      const dr = rTop - rBot;
+
+      let slantH = Math.max(10, state.height);
+      if (state.hType === 'vertical' && dr > 0.01) {
+        slantH = Math.sqrt(slantH * slantH + dr * dr);
+      }
+
+      const usableH = Math.max(5, slantH - state.topGap - state.botGap);
+      const overlap = Math.max(0, state.overlap);
+      const curveAdj = state.curveOffset; // default -2 mm
+
+      // Straight cylinder fallback
+      if (dr < 0.25) {
+        const w = Math.PI * topD + overlap;
+        const h = usableH;
+        return {
+          isCylinder: true,
+          w,
+          h,
+          topArcLen: w,
+          botArcLen: w,
+          angleDeg: 0,
+          points: [
+            { x: 0, y: 0 },
+            { x: w, y: 0 },
+            { x: w, y: h },
+            { x: 0, y: h }
+          ],
+          pathD: `M 0 0 L ${w.toFixed(3)} 0 L ${w.toFixed(3)} ${h.toFixed(3)} L 0 ${h.toFixed(3)} Z`,
+          bbox: { minX: 0, minY: 0, maxX: w, maxY: h, w, h }
+        };
+      }
+
+      // Conical frustum math
+      const L_full = (slantH * rTop) / dr;
+      const L_outer = L_full - state.topGap;
+      const L_inner = Math.max(5, L_outer - usableH);
+
+      // Base central angle from top circumference + overlap
+      const r_top_at_gap = rTop - (state.topGap / slantH) * dr;
+      const r_bot_at_gap = rBot + (state.botGap / slantH) * dr;
+      const baseTheta = (2 * Math.PI * r_top_at_gap) / L_outer;
+      const overlapTheta = overlap / ((L_outer + L_inner) / 2);
+      const totalTheta = Math.min(2 * Math.PI - 0.02, baseTheta + overlapTheta);
+
+      // Apply curvature adjustment (mm) — adjusts effective curvature radius while keeping arc length true
+      // Negative curveOffset (-2 mm) slightly flattens/relaxes or tightens the arc sagitta
+      const sagittaBase = L_outer * (1 - Math.cos(totalTheta / 2));
+      let adjTheta = totalTheta;
+      let adjL_outer = L_outer;
+      let adjL_inner = L_inner;
+
+      if (Math.abs(curveAdj) > 0.01 && sagittaBase > 1) {
+        const targetSagitta = Math.max(0.5, sagittaBase + curveAdj);
+        const ratio = targetSagitta / sagittaBase;
+        adjTheta = Math.min(2 * Math.PI - 0.02, Math.max(0.05, totalTheta * ratio));
+        const arcLenTop = L_outer * totalTheta;
+        adjL_outer = arcLenTop / adjTheta;
+        adjL_inner = Math.max(5, adjL_outer - usableH);
+      }
+
+      const halfT = adjTheta / 2;
+      // Sample points along outer & inner arcs centered around -PI/2 (pointing up)
+      // Angle goes from -PI/2 - halfT to -PI/2 + halfT
+      const startA = -Math.PI / 2 - halfT;
+      const endA = -Math.PI / 2 + halfT;
+
+      const pts = [];
+      const steps = 40;
+      for (let i = 0; i <= steps; i++) {
+        const a = startA + (endA - startA) * (i / steps);
+        pts.push({ x: adjL_outer * Math.cos(a), y: adjL_outer * Math.sin(a) });
+      }
+      for (let i = steps; i >= 0; i--) {
+        const a = startA + (endA - startA) * (i / steps);
+        pts.push({ x: adjL_inner * Math.cos(a), y: adjL_inner * Math.sin(a) });
+      }
+
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      pts.forEach(p => {
+        if (p.x < minX) minX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y > maxY) maxY = p.y;
+      });
+
+      const normPts = pts.map(p => ({ x: p.x - minX, y: p.y - minY }));
+      const w = maxX - minX;
+      const h = maxY - minY;
+
+      // Exact SVG Arc Path normalized to (0,0)
+      const p1 = { x: adjL_outer * Math.cos(startA) - minX, y: adjL_outer * Math.sin(startA) - minY };
+      const p2 = { x: adjL_outer * Math.cos(endA) - minX, y: adjL_outer * Math.sin(endA) - minY };
+      const p3 = { x: adjL_inner * Math.cos(endA) - minX, y: adjL_inner * Math.sin(endA) - minY };
+      const p4 = { x: adjL_inner * Math.cos(startA) - minX, y: adjL_inner * Math.sin(startA) - minY };
+      const largeArc = adjTheta > Math.PI ? 1 : 0;
+
+      const pathD = [
+        `M ${p1.x.toFixed(3)} ${p1.y.toFixed(3)}`,
+        `A ${adjL_outer.toFixed(3)} ${adjL_outer.toFixed(3)} 0 ${largeArc} 1 ${p2.x.toFixed(3)} ${p2.y.toFixed(3)}`,
+        `L ${p3.x.toFixed(3)} ${p3.y.toFixed(3)}`,
+        `A ${adjL_inner.toFixed(3)} ${adjL_inner.toFixed(3)} 0 ${largeArc} 0 ${p4.x.toFixed(3)} ${p4.y.toFixed(3)}`,
+        `Z`
+      ].join(' ');
+
+      return {
+        isCylinder: false,
+        w,
+        h,
+        topArcLen: adjL_outer * adjTheta,
+        botArcLen: adjL_inner * adjTheta,
+        angleDeg: (adjTheta * 180) / Math.PI,
+        points: normPts,
+        pathD,
+        bbox: { minX: 0, minY: 0, maxX: w, maxY: h, w, h }
+      };
+    }
+
+    // ==================== A4 AUTO-LAYOUT & SPLITTING ====================
+    function computeA4Sheets(geom) {
+      const m = state.pageMargin;
+      const usableW = A4_W_MM - 2 * m;
+      const usableH = A4_H_MM - 2 * m;
+      const gap = 5;
+
+      // Check orientations on A4 Portrait (210x297)
+      const fitsNormal = geom.w <= usableW && geom.h <= usableH;
+      const fitsRotated = geom.h <= usableW && geom.w <= usableH;
+
+      // Case 1: Fits on a single A4 sheet
+      if (fitsNormal || fitsRotated) {
+        // Choose orientation that packs more items
+        let best = { count: 0, cols: 1, rows: 1, rotated: false };
+        const tryOrientation = (rot) => {
+          const itemW = rot ? geom.h : geom.w;
+          const itemH = rot ? geom.w : geom.h;
+          if (itemW > usableW || itemH > usableH) return;
+          const cols = Math.floor((usableW + gap) / (itemW + gap));
+          const rows = Math.floor((usableH + gap) / (itemH + gap));
+          const count = state.layoutMode === 'single' ? 1 : cols * rows;
+          if (count > best.count) {
+            best = { count, cols: state.layoutMode === 'single' ? 1 : cols, rows: state.layoutMode === 'single' ? 1 : rows, rotated: rot, itemW, itemH };
+          }
+        };
+        tryOrientation(false);
+        tryOrientation(true);
+
+        const placements = [];
+        const totalGridW = best.cols * best.itemW + (best.cols - 1) * gap;
+        const totalGridH = best.rows * best.itemH + (best.rows - 1) * gap;
+        const startX = (A4_W_MM - totalGridW) / 2;
+        const startY = (A4_H_MM - totalGridH) / 2;
+
+        let idx = 0;
+        for (let r = 0; r < best.rows; r++) {
+          for (let c = 0; c < best.cols; c++) {
+            if (idx >= best.count) break;
+            placements.push({
+              x: startX + c * (best.itemW + gap),
+              y: startY + r * (best.itemH + gap),
+              rotated: best.rotated,
+              w: geom.w,
+              h: geom.h
+            });
+            idx++;
+          }
+        }
+
+        return {
+          isSplit: false,
+          countPerSheet: placements.length,
+          sheets: [{ title: 'ورقة A4 كاملة', placements }]
+        };
+      }
+
+      // Case 2: Larger than A4 -> Split cleanly across 2 A4 sheets (horizontal or vertical tile with overlap)
+      // Prefer Landscape orientation logic or Portrait tiling: we keep A4 Portrait (210x297) and tile!
+      const rot = geom.h > geom.w ? false : true;
+      const itemW = rot ? geom.h : geom.w;
+      const itemH = rot ? geom.w : geom.h;
+
+      // Split along the larger dimension across 2 sheets
+      const splitVertically = itemH > usableH;
+      const sheet1 = { title: 'الورقة 1 من 2', placements: [], splitInfo: null };
+      const sheet2 = { title: 'الورقة 2 من 2', placements: [], splitInfo: null };
+
+      if (splitVertically) {
+        const halfH = itemH / 2;
+        sheet1.placements.push({ x: (A4_W_MM - Math.min(usableW, itemW)) / 2, y: m, rotated: rot, w: geom.w, h: geom.h, clipY: 0 });
+        sheet2.placements.push({ x: (A4_W_MM - Math.min(usableW, itemW)) / 2, y: m - halfH, rotated: rot, w: geom.w, h: geom.h, clipY: halfH });
+        sheet1.splitInfo = { lineY: m + halfH };
+        sheet2.splitInfo = { lineY: m };
+      } else {
+        const halfW = itemW / 2;
+        sheet1.placements.push({ x: m, y: (A4_H_MM - itemH) / 2, rotated: rot, w: geom.w, h: geom.h });
+        sheet2.placements.push({ x: m - halfW, y: (A4_H_MM - itemH) / 2, rotated: rot, w: geom.w, h: geom.h });
+        sheet1.splitInfo = { lineX: m + halfW };
+        sheet2.splitInfo = { lineX: m };
+      }
+
+      return {
+        isSplit: true,
+        countPerSheet: 1,
+        sheets: [sheet1, sheet2]
+      };
+    }
+
+    // ==================== RENDER CALCULATOR PREVIEW & STATS ====================
+    function renderCalculator() {
+      const geom = computeCupGeometry();
+      const layout = computeA4Sheets(geom);
+
+      if (state.activeSheetIndex >= layout.sheets.length) {
+        state.activeSheetIndex = 0;
+      }
+
+      const unitMul = state.unit === 'cm' ? 0.1 : 1;
+      const unitStr = state.unit === 'cm' ? 'سم' : 'مم';
+
+      document.getElementById('statTopArc').textContent = `${(geom.topArcLen * unitMul).toFixed(1)} ${unitStr}`;
+      document.getElementById('statBotArc').textContent = `${(geom.botArcLen * unitMul).toFixed(1)} ${unitStr}`;
+      document.getElementById('statAngle').textContent = geom.isCylinder ? '0° (مستقيم)' : `${geom.angleDeg.toFixed(1)}°`;
+      document.getElementById('statPacking').textContent = layout.isSplit
+        ? 'مقسّم على ورقتين A4'
+        : `${layout.countPerSheet} ${layout.countPerSheet === 1 ? 'قالب' : 'قوالب'} في A4`;
+
+      const pill = document.getElementById('sheetStatusPill');
+      const splitNotice = document.getElementById('splitNotice');
+      if (layout.isSplit) {
+        pill.textContent = 'مقسّم على ورقتين (A4)';
+        splitNotice.classList.remove('hidden');
+      } else {
+        pill.textContent = `${layout.countPerSheet} في ورقة A4`;
+        splitNotice.classList.add('hidden');
+      }
+
+      // Sheet selector tabs
+      const selWrap = document.getElementById('sheetSelectorBtns');
+      selWrap.innerHTML = '';
+      layout.sheets.forEach((sh, i) => {
+        const b = document.createElement('button');
+        b.className = `px-2.5 py-1 rounded-lg text-xs font-bold transition ${i === state.activeSheetIndex ? 'accent-bg' : 'subtle-bg border text-[var(--text-muted)]'}`;
+        b.textContent = sh.title;
+        b.addEventListener('click', () => {
+          state.activeSheetIndex = i;
+          renderCalculator();
+        });
+        selWrap.appendChild(b);
+      });
+
+      // Render SVG preview of active sheet
+      const activeSheet = layout.sheets[state.activeSheetIndex];
+      const svgHtml = buildSheetSvgString(geom, activeSheet, state.pngMode, true);
+      document.getElementById('a4PreviewContainer').innerHTML = svgHtml;
+
+      // Render Export Buttons (separate button per sheet if split!)
+      const expWrap = document.getElementById('exportButtonsWrap');
+      expWrap.innerHTML = '';
+
+      layout.sheets.forEach((sh, idx) => {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-2 gap-2';
+
+        const pngBtn = document.createElement('button');
+        pngBtn.className = 'flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl accent-bg text-xs font-bold shadow-sm transition';
+        pngBtn.innerHTML = `<i data-lucide="image" class="w-4 h-4"></i><span>PNG 300 DPI ${layout.isSplit ? `(${idx + 1})` : ''}</span>`;
+        pngBtn.addEventListener('click', () => exportCupPng(geom, sh, idx + 1, layout.isSplit));
+
+        const svgBtn = document.createElement('button');
+        svgBtn.className = 'flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl surface border text-xs font-bold hover:bg-[var(--bg-subtle)] transition';
+        svgBtn.innerHTML = `<i data-lucide="scissors" class="w-4 h-4 accent-text"></i><span>ملف قص SVG ${layout.isSplit ? `(${idx + 1})` : ''}</span>`;
+        svgBtn.addEventListener('click', () => exportCupSvg(geom, sh, idx + 1, layout.isSplit));
+
+        row.appendChild(pngBtn);
+        row.appendChild(svgBtn);
+        expWrap.appendChild(row);
+      });
+
+      lucide.createIcons();
+    }
+
+    function getPlacementTransformSvg(p) {
+      const ox = state.cupOffsetX || 0;
+      const oy = state.cupOffsetY || 0;
+      const cr = state.cupCustomRot || 0;
+      const bw = p.rotated ? p.h : p.w;
+      const bh = p.rotated ? p.w : p.h;
+      const cx = p.x + ox + bw / 2;
+      const cy = p.y + oy + bh / 2;
+      const totalRot = (p.rotated ? 90 : 0) + cr;
+      return `translate(${cx.toFixed(3)}, ${cy.toFixed(3)}) rotate(${totalRot.toFixed(2)}) translate(${(-p.w / 2).toFixed(3)}, ${(-p.h / 2).toFixed(3)})`;
+    }
+
+    function buildSheetSvgString(geom, sheet, mode, isPreview = false) {
+      let bgRect = '';
+      let shapeFill = 'none';
+      let shapeStroke = '#18181b';
+      let strokeW = '0.35';
+
+      if (mode === 'canva_mask') {
+        const itemsPath = sheet.placements.map(p => {
+          return `<g transform="${getPlacementTransformSvg(p)}">
+            <path d="${geom.pathD}" fill="black" />
+          </g>`;
+        }).join('');
+
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${isPreview ? '340' : '210mm'}" height="${isPreview ? '480' : '297mm'}" viewBox="0 0 ${A4_W_MM} ${A4_H_MM}" style="display:block;">
+          <defs>
+            <mask id="cutMask_${isPreview ? 'p' : 'e'}">
+              <rect x="0" y="0" width="${A4_W_MM}" height="${A4_H_MM}" fill="white" />
+              ${itemsPath}
+            </mask>
+          </defs>
+          <rect x="0" y="0" width="${A4_W_MM}" height="${A4_H_MM}" fill="#ffffff" mask="url(#cutMask_${isPreview ? 'p' : 'e'})" />
+          ${sheet.placements.map(p => `
+            <g class="cup-drag-g" transform="${getPlacementTransformSvg(p)}" pointer-events="all">
+              <path d="${geom.pathD}" fill="rgba(0,0,0,0.001)" stroke="${isPreview ? '#94a3b8' : '#d4d4d8'}" stroke-width="0.3" stroke-dasharray="1.5,1.5" />
+            </g>
+          `).join('')}
+        </svg>`;
+      }
+
+      const bleed = Math.max(0, state.whiteBleed || 0);
+
+      if (mode === 'white_frame_transparent') {
+        const outerStrokes = sheet.placements.map(p => `
+          <g transform="${getPlacementTransformSvg(p)}">
+            <path d="${geom.pathD}" fill="none" stroke="#ffffff" stroke-width="${(bleed * 2).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round" />
+          </g>
+        `).join('');
+        const innerCutouts = sheet.placements.map(p => `
+          <g transform="${getPlacementTransformSvg(p)}">
+            <path d="${geom.pathD}" fill="black" />
+          </g>
+        `).join('');
+        const guideLines = sheet.placements.map(p => `
+          <g class="cup-drag-g" transform="${getPlacementTransformSvg(p)}" pointer-events="all">
+            <path d="${geom.pathD}" fill="rgba(0,0,0,0.001)" stroke="#111827" stroke-width="0.3" />
+          </g>
+        `).join('');
+
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${isPreview ? '340' : '210mm'}" height="${isPreview ? '480' : '297mm'}" viewBox="0 0 ${A4_W_MM} ${A4_H_MM}" style="display:block;">
+          <defs>
+            <mask id="frameMask_${isPreview ? 'p' : 'e'}">
+              <rect x="0" y="0" width="${A4_W_MM}" height="${A4_H_MM}" fill="white" />
+              ${innerCutouts}
+            </mask>
+          </defs>
+          <g mask="url(#frameMask_${isPreview ? 'p' : 'e'})">${outerStrokes}</g>
+          ${guideLines}
+        </svg>`;
+      }
+
+      if (mode === 'white_on_transparent') {
+        shapeFill = '#ffffff';
+        shapeStroke = isPreview ? '#111827' : '#d4d4d8';
+        strokeW = '0.3';
+      } else {
+        shapeFill = 'none';
+        shapeStroke = '#111827';
+        strokeW = '0.3';
+      }
+
+      const shapes = sheet.placements.map(p => `
+        <g class="cup-drag-g" transform="${getPlacementTransformSvg(p)}" pointer-events="all">
+          ${mode === 'white_on_transparent' && bleed > 0 ? `<path d="${geom.pathD}" fill="none" stroke="#ffffff" stroke-width="${(bleed * 2).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round" />` : ''}
+          <path d="${geom.pathD}" fill="${shapeFill === 'none' ? 'rgba(0,0,0,0.001)' : shapeFill}" stroke="${shapeStroke}" stroke-width="${strokeW}" />
+        </g>
+      `).join('');
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${isPreview ? '340' : '210mm'}" height="${isPreview ? '480' : '297mm'}" viewBox="0 0 ${A4_W_MM} ${A4_H_MM}" style="display:block;">
+        ${bgRect}
+        ${shapes}
+      </svg>`;
+    }
+
+    // ==================== EXPORT PNG (300 DPI) & SVG ====================
+    function exportCupPng(geom, sheet, sheetNum, isSplit) {
+      const canvas = document.createElement('canvas');
+      canvas.width = DPI_300_W;
+      canvas.height = DPI_300_H;
+      const ctx = canvas.getContext('2d');
+      const scale = DPI_300_W / A4_W_MM; // ~11.811 px per mm
+
+      ctx.save();
+      ctx.scale(scale, scale);
+
+      if (state.pngMode === 'canva_mask') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, A4_W_MM, A4_H_MM);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = '#000000';
+      }
+
+      sheet.placements.forEach(p => {
+        ctx.save();
+        const ox = state.cupOffsetX || 0;
+        const oy = state.cupOffsetY || 0;
+        const cr = state.cupCustomRot || 0;
+        const bw = p.rotated ? p.h : p.w;
+        const bh = p.rotated ? p.w : p.h;
+        ctx.translate(p.x + ox + bw / 2, p.y + oy + bh / 2);
+        ctx.rotate((((p.rotated ? 90 : 0) + cr) * Math.PI) / 180);
+        ctx.translate(-p.w / 2, -p.h / 2);
+        const path = new Path2D(geom.pathD);
+        const bleed = Math.max(0, state.whiteBleed || 0);
+        if (state.pngMode === 'canva_mask') {
+          ctx.fill(path);
+        } else if (state.pngMode === 'white_frame_transparent') {
+          if (bleed > 0) {
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = bleed * 2;
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            ctx.stroke(path);
+          }
+          ctx.save();
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.fillStyle = '#000000';
+          ctx.fill(path);
+          ctx.restore();
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 0.3;
+          ctx.stroke(path);
+        } else if (state.pngMode === 'white_on_transparent') {
+          if (bleed > 0) {
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = bleed * 2;
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            ctx.stroke(path);
+          }
+          ctx.fillStyle = '#ffffff';
+          ctx.fill(path);
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 0.3;
+          ctx.stroke(path);
+        } else {
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 0.35;
+          ctx.stroke(path);
+        }
+        ctx.restore();
+      });
+
+      ctx.restore();
+
+      const suffix = isSplit ? `_sheet${sheetNum}` : '';
+      canvas.toBlob(blob => {
+        downloadBlob(blob, `abaad_cup_A4_300dpi${suffix}.png`);
+        showToast('تم تصدير صورة PNG بدقة 300 DPI بنجاح');
+      }, 'image/png');
+    }
+
+    function exportCupSvg(geom, sheet, sheetNum, isSplit) {
+      const shapes = sheet.placements.map(p => `
+        <g transform="${getPlacementTransformSvg(p)}">
+          <path d="${geom.pathD}" fill="none" stroke="#000000" stroke-width="0.25" />
+        </g>
+      `).join('\n');
+
+      const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+${shapes}
+</svg>`;
+      const suffix = isSplit ? `_sheet${sheetNum}` : '';
+      const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
+      downloadBlob(blob, `abaad_cup_cut${suffix}.svg`);
+      showToast('تم تصدير ملف القص SVG بالمقاس الحقيقي');
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // ==================== SAVED TEMPLATES ====================
+    function updateSavedBadge() {
+      const b = document.getElementById('savedCountBadge');
+      if (b) b.textContent = state.savedTemplates.length;
+    }
+
+    function renderSavedTemplates() {
+      const q = (document.getElementById('savedSearchInput').value || '').trim().toLowerCase();
+      const grid = document.getElementById('savedTemplatesGrid');
+      const items = state.savedTemplates.filter(t => t.name.toLowerCase().includes(q));
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full surface border rounded-2xl p-8 text-center text-xs text-[var(--text-muted)]">لا توجد قوالب مطابقة للبحث. احفظي قالباً من الحاسبة ليظهر هنا!</div>`;
+        return;
+      }
+
+      grid.innerHTML = '';
+      items.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'surface border rounded-2xl p-4 flex flex-col justify-between gap-3';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-extrabold text-sm">${escapeHtml(t.name)}</h4>
+              <span class="text-[10px] px-2 py-0.5 rounded-full subtle-bg text-[var(--text-muted)]">${escapeHtml(t.createdAt || '')}</span>
+            </div>
+            ${t.isDesigner ? `
+              <div class="mt-2.5 text-[11px] text-[var(--text-muted)]">
+                تصميم حر يحتوي على <strong class="text-[var(--text-main)]">${(t.layers || []).length}</strong> عناصر/أشكال
+              </div>
+            ` : `
+              <div class="mt-2.5 grid grid-cols-2 gap-1.5 text-[11px] text-[var(--text-muted)]">
+                <span>علوي: <strong class="text-[var(--text-main)]">${(t.topD / 10).toFixed(1)} سم</strong></span>
+                <span>سفلي: <strong class="text-[var(--text-main)]">${(t.botD / 10).toFixed(1)} سم</strong></span>
+                <span>ارتفاع: <strong class="text-[var(--text-main)]">${(t.height / 10).toFixed(1)} سم</strong></span>
+                <span>انحناء: <strong class="text-[var(--text-main)]">${t.curveOffset} مم</strong></span>
+              </div>
+            `}
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-[var(--border-color)]">
+            <button data-load-id="${t.id}" class="flex-1 py-2 rounded-xl accent-bg text-xs font-bold">${t.isDesigner ? 'فتح في المصمم الحر' : 'فتح في الحاسبة'}</button>
+            <button data-del-id="${t.id}" class="p-2 rounded-xl subtle-bg text-rose-500 hover:bg-rose-500/10" title="حذف">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('[data-load-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.savedTemplates.find(x => x.id === btn.dataset.loadId);
+          if (!item) return;
+          if (item.isDesigner) {
+            state.designer.layers = JSON.parse(JSON.stringify(item.layers || []));
+            state.designer.viewMode = item.viewMode || 'outline_only';
+            state.designer.selectedId = null;
+            switchTab('designer');
+            renderDesigner();
+            showToast(`تم تحميل تصميم "${item.name}"`);
+            return;
+          }
+          state.topD = item.topD;
+          state.botD = item.botD;
+          state.height = item.height;
+          state.hType = item.hType || 'slant';
+          state.overlap = item.overlap;
+          state.curveOffset = item.curveOffset;
+          state.topGap = item.topGap || 0;
+          state.botGap = item.botGap || 0;
+          state.pageMargin = item.pageMargin || 6;
+          // Cup A4 move & rotate controls
+      const updateCupTransformUI = () => {
+        document.getElementById('cupRotRange').value = state.cupCustomRot;
+        document.getElementById('cupRotVal').textContent = `${state.cupCustomRot}°`;
+        renderCalculator();
+      };
+      document.getElementById('cupMoveRightBtn').addEventListener('click', () => { state.cupOffsetX += 4; renderCalculator(); });
+      document.getElementById('cupMoveLeftBtn').addEventListener('click', () => { state.cupOffsetX -= 4; renderCalculator(); });
+      document.getElementById('cupMoveUpBtn').addEventListener('click', () => { state.cupOffsetY -= 4; renderCalculator(); });
+      document.getElementById('cupMoveDownBtn').addEventListener('click', () => { state.cupOffsetY += 4; renderCalculator(); });
+      document.getElementById('cupRotMinusBtn').addEventListener('click', () => { state.cupCustomRot -= 15; updateCupTransformUI(); });
+      document.getElementById('cupRotPlusBtn').addEventListener('click', () => { state.cupCustomRot += 15; updateCupTransformUI(); });
+      document.getElementById('cupRotRange').addEventListener('input', e => { state.cupCustomRot = parseInt(e.target.value, 10) || 0; updateCupTransformUI(); });
+      document.getElementById('cupResetPosBtn').addEventListener('click', () => { state.cupOffsetX = 0; state.cupOffsetY = 0; state.cupCustomRot = 0; updateCupTransformUI(); });
+
+      // Drag Cup directly on A4 Preview
+      (function setupCupA4Drag() {
+        const box = document.getElementById('a4PreviewContainer');
+        let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+        const getPt = (e) => {
+          const t = e.touches ? e.touches[0] : e;
+          return { x: t.clientX, y: t.clientY };
+        };
+        const down = (e) => {
+          dragging = true;
+          const p = getPt(e);
+          sx = p.x; sy = p.y;
+          ox = state.cupOffsetX; oy = state.cupOffsetY;
+        };
+        let rafPending = false;
+        const move = (e) => {
+          if (!dragging) return;
+          e.preventDefault();
+          const p = getPt(e);
+          const rect = box.getBoundingClientRect();
+          const mmPerPx = A4_W_MM / Math.max(100, rect.width);
+          state.cupOffsetX = +(ox + (p.x - sx) * mmPerPx).toFixed(1);
+          state.cupOffsetY = +(oy + (p.y - sy) * mmPerPx).toFixed(1);
+          if (!rafPending) {
+            rafPending = true;
+            requestAnimationFrame(() => {
+              rafPending = false;
+              const geom = computeCupGeometry();
+              const layout = computeA4Sheets(geom);
+              const activeSheet = layout.sheets[state.activeSheetIndex] || layout.sheets[0];
+              box.innerHTML = buildSheetSvgString(geom, activeSheet, state.pngMode, true);
+            });
+          }
+        };
+        const up = () => { dragging = false; };
+        box.addEventListener('mousedown', down);
+        window.addEventListener('mousemove', move);
+        window.addEventListener('mouseup', up);
+        box.addEventListener('touchstart', down, { passive: true });
+        window.addEventListener('touchmove', move, { passive: false });
+        window.addEventListener('touchend', up);
+      })();
+
+      // Designer quick nudge & rotate buttons
+      const desNudge = (dx, dy) => {
+        const sel = state.designer.layers.find(x => x.id === state.designer.selectedId);
+        if (!sel) return;
+        sel.x = +(sel.x + dx).toFixed(1);
+        sel.y = +(sel.y + dy).toFixed(1);
+        renderDesigner();
+      };
+      const desRotateBy = (deg) => {
+        const sel = state.designer.layers.find(x => x.id === state.designer.selectedId);
+        if (!sel) return;
+        sel.rot = ((sel.rot || 0) + deg) % 360;
+        renderDesigner();
+      };
+      document.getElementById('desNudgeR').addEventListener('click', () => desNudge(2, 0));
+      document.getElementById('desNudgeL').addEventListener('click', () => desNudge(-2, 0));
+      document.getElementById('desNudgeU').addEventListener('click', () => desNudge(0, -2));
+      document.getElementById('desNudgeD').addEventListener('click', () => desNudge(0, 2));
+      document.getElementById('desRotM').addEventListener('click', () => desRotateBy(-15));
+      document.getElementById('desRotP').addEventListener('click', () => desRotateBy(15));
+      document.getElementById('desRot90').addEventListener('click', () => desRotateBy(90));
+
+      syncInputsFromState();
+          switchTab('calculator');
+          renderCalculator();
+          showToast(`تم تحميل قالب "${item.name}"`);
+        });
+      });
+
+      grid.querySelectorAll('[data-del-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.savedTemplates = state.savedTemplates.filter(x => x.id !== btn.dataset.delId);
+          saveTemplatesStorage();
+          renderSavedTemplates();
+          showToast('تم حذف القالب');
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    // ==================== SMART ADVISOR ====================
+    function renderAdvisor() {
+      const type = document.getElementById('advCupType').value;
+      const vol = parseInt(document.getElementById('advVolume').value, 10);
+      const mat = document.getElementById('advMaterial').value;
+
+      const preset = OZ_PRESETS.find(p => parseInt(p.oz, 10) === vol) || OZ_PRESETS[4];
+      let topD = preset.topD, botD = preset.botD, h = preset.h;
+      let topGap = 0, botGap = 0;
+
+      if (type === 'sleeve') {
+        h = Math.max(5.0, +(preset.h * 0.55).toFixed(1));
+        topGap = 2.0;
+        botGap = 2.0;
+      } else if (type === 'mini_tasting') {
+        topD = 6.2; botD = 4.5; h = 6.2;
+      }
+
+      const matTip = {
+        sticker_vinyl: 'فينيل لاصق: ضغط شفرة متوسط (قوة 12–16 على Skycut C24)، زيدي اللصق 0.5 سم لتثبيت الحافة.',
+        photo_paper: 'ورق فوتو (180–230 جم): مناسب للطباعة الواضحة، يثبت بالغراء المسدس أو شريط دبل فيس رفيع.',
+        cardstock: 'كاردستوك (250–300 جم): ممتاز لأحزمة الأكواب (Sleeves) وأقواس التزيين، استخدمي شفرة بزاوية 45° مع تمرير مزدوج.'
+      }[mat];
+
+      document.getElementById('advisorResultBox').innerHTML = `
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="subtle-bg border rounded-xl p-3 text-center">
+            <div class="text-[11px] text-[var(--text-muted)]">القطر العلوي</div>
+            <div class="text-base font-extrabold accent-text">${topD} سم</div>
+          </div>
+          <div class="subtle-bg border rounded-xl p-3 text-center">
+            <div class="text-[11px] text-[var(--text-muted)]">القطر السفلي</div>
+            <div class="text-base font-extrabold accent-text">${botD} سم</div>
+          </div>
+          <div class="subtle-bg border rounded-xl p-3 text-center">
+            <div class="text-[11px] text-[var(--text-muted)]">الارتفاع المائل</div>
+            <div class="text-base font-extrabold accent-text">${h} سم</div>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl subtle-bg border space-y-1.5">
+          <div class="font-bold">إعدادات القص والخامة المقترحة:</div>
+          <p class="text-[var(--text-muted)]">${matTip}</p>
+          <p class="text-[var(--text-muted)]">زاوية الانحناء المقترحة: <strong class="text-[var(--text-main)]">-2 مم</strong> مع زيادة لصق <strong class="text-[var(--text-main)]">0.5 سم</strong>.</p>
+        </div>
+      `;
+
+      window._advisorSuggested = { topD: topD * 10, botD: botD * 10, height: h * 10, topGap: topGap * 10, botGap: botGap * 10 };
+    }
+
+    // ==================== FREEFORM DESIGNER (SHAPE BUILDER) ====================
+    function getShapePathD(l) {
+      const hw = l.w / 2, hh = l.h / 2;
+      if (l.kind === 'custom' && Array.isArray(l.points) && l.points.length >= 2) {
+        return l.points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(' ') + (l.closed !== false ? ' Z' : '');
+      }
+      if (l.kind === 'rect') {
+        const rtl = Math.min(l.rtl || 0, hw, hh);
+        const rtr = Math.min(l.rtr || 0, hw, hh);
+        const rbr = Math.min(l.rbr || 0, hw, hh);
+        const rbl = Math.min(l.rbl || 0, hw, hh);
+        return [
+          `M ${-hw + rtl} ${-hh}`,
+          `L ${hw - rtr} ${-hh}`,
+          rtr > 0 ? `A ${rtr} ${rtr} 0 0 1 ${hw} ${-hh + rtr}` : '',
+          `L ${hw} ${hh - rbr}`,
+          rbr > 0 ? `A ${rbr} ${rbr} 0 0 1 ${hw - rbr} ${hh}` : '',
+          `L ${-hw + rbl} ${hh}`,
+          rbl > 0 ? `A ${rbl} ${rbl} 0 0 1 ${-hw} ${hh - rbl}` : '',
+          `L ${-hw} ${-hh + rtl}`,
+          rtl > 0 ? `A ${rtl} ${rtl} 0 0 1 ${-hw + rtl} ${-hh}` : '',
+          `Z`
+        ].filter(Boolean).join(' ');
+      }
+      if (l.kind === 'arch') {
+        const curveR = Math.min(l.h * ((l.archCurve ?? 50) / 100), l.h - 2);
+        return `M ${-hw} ${hh} L ${-hw} ${-hh + curveR} A ${hw} ${curveR} 0 0 1 ${hw} ${-hh + curveR} L ${hw} ${hh} Z`;
+      }
+      if (l.kind === 'triangle') {
+        const ax = -hw + l.w * ((l.apex ?? 50) / 100);
+        return `M ${ax.toFixed(2)} ${-hh} L ${hw} ${hh} L ${-hw} ${hh} Z`;
+      }
+      if (l.kind === 'star') {
+        const n = Math.max(3, Math.min(12, l.starPoints || 5));
+        const inner = (l.starInner ?? 45) / 100;
+        const pts = [];
+        for (let i = 0; i < n * 2; i++) {
+          const rX = (i % 2 === 0 ? hw : hw * inner);
+          const rY = (i % 2 === 0 ? hh : hh * inner);
+          const a = -Math.PI / 2 + (i * Math.PI) / n;
+          pts.push(`${(rX * Math.cos(a)).toFixed(2)} ${(rY * Math.sin(a)).toFixed(2)}`);
+        }
+        return `M ${pts.join(' L ')} Z`;
+      }
+      if (l.kind === 'line') {
+        return `M ${-hw} 0 L ${hw} 0`;
+      }
+      return '';
+    }
+
+    function convertShapeToEditablePoints(l) {
+      const hw = l.w / 2, hh = l.h / 2;
+      let pts = [];
+      if (l.kind === 'rect') {
+        pts = [{ x: -hw, y: -hh }, { x: hw, y: -hh }, { x: hw, y: hh }, { x: -hw, y: hh }];
+      } else if (l.kind === 'triangle') {
+        const ax = -hw + l.w * ((l.apex ?? 50) / 100);
+        pts = [{ x: ax, y: -hh }, { x: hw, y: hh }, { x: -hw, y: hh }];
+      } else if (l.kind === 'arch') {
+        const curveR = Math.min(l.h * ((l.archCurve ?? 50) / 100), l.h - 2);
+        pts = [{ x: -hw, y: hh }];
+        for (let i = 0; i <= 8; i++) {
+          const a = Math.PI + (Math.PI * i) / 8;
+          pts.push({ x: hw * Math.cos(a), y: (-hh + curveR) + curveR * Math.sin(a) });
+        }
+        pts.push({ x: hw, y: hh });
+      } else if (l.kind === 'ellipse' || l.kind === 'hole') {
+        for (let i = 0; i < 8; i++) {
+          const a = (2 * Math.PI * i) / 8;
+          pts.push({ x: hw * Math.cos(a), y: hh * Math.sin(a) });
+        }
+      } else if (l.kind === 'star') {
+        const n = Math.max(3, Math.min(12, l.starPoints || 5));
+        const inner = (l.starInner ?? 45) / 100;
+        for (let i = 0; i < n * 2; i++) {
+          const rX = (i % 2 === 0 ? hw : hw * inner);
+          const rY = (i % 2 === 0 ? hh : hh * inner);
+          const a = -Math.PI / 2 + (i * Math.PI) / n;
+          pts.push({ x: rX * Math.cos(a), y: rY * Math.sin(a) });
+        }
+      } else if (l.kind === 'line') {
+        pts = [{ x: -hw, y: 0 }, { x: hw, y: 0 }];
+        l.closed = false;
+      }
+      if (pts.length) {
+        l.kind = 'custom';
+        l.points = pts;
+      }
+    }
+
+    function pushDesignerHistory() {
+      const snap = JSON.stringify(state.designer.layers);
+      const hist = state.designer.history;
+      if (hist.length === 0 || hist[hist.length - 1] !== snap) {
+        hist.push(snap);
+        if (hist.length > 35) hist.shift();
+      }
+      const btn = document.getElementById('desUndoBtn');
+      if (btn) btn.disabled = hist.length === 0;
+    }
+
+    function undoDesigner() {
+      const hist = state.designer.history;
+      if (hist.length === 0) return;
+      const prev = hist.pop();
+      state.designer.layers = JSON.parse(prev);
+      if (!state.designer.layers.some(x => x.id === state.designer.selectedId)) {
+        state.designer.selectedId = null;
+      }
+      const btn = document.getElementById('desUndoBtn');
+      if (btn) btn.disabled = hist.length === 0;
+      renderDesigner();
+      showToast('تم التراجع عن آخر تعديل');
+    }
+
+    function renderDesigner(forExport = false) {
+      const svg = document.getElementById('designerSvg');
+      const d = state.designer;
+      const vMode = d.viewMode || 'outline_only';
+
+      const undoBtn = document.getElementById('desUndoBtn');
+      if (undoBtn) undoBtn.disabled = d.history.length === 0;
+
+      const layersSvg = d.layers.map(l => {
+        const transform = `translate(${l.x.toFixed(2)}, ${l.y.toFixed(2)}) rotate(${l.rot || 0})`;
+        const dash = l.role === 'fold' ? 'stroke-dasharray="2.5,2"' : '';
+        const stroke = l.stroke || '#18181b';
+        const strokeW = l.strokeW ?? 0.45;
+        const fill = l.role === 'fill' ? (l.fill || '#e2e8f0') : 'none';
+
+        if (l.kind === 'text') {
+          return `<text data-layer-id="${l.id}" transform="${transform}" x="0" y="0" fill="${l.color || '#18181b'}" font-size="${l.size || 10}" font-family="'Cairo', sans-serif" font-weight="700" text-anchor="middle" dominant-baseline="middle" style="cursor:move;">${escapeHtml(l.text)}</text>`;
+        }
+        if (l.kind === 'image') {
+          return `<image data-layer-id="${l.id}" transform="${transform}" href="${l.src}" x="${-l.w / 2}" y="${-l.h / 2}" width="${l.w}" height="${l.h}" style="cursor:move;" />`;
+        }
+        if (l.kind === 'ellipse' || l.kind === 'hole') {
+          const hitR = l.kind === 'hole' ? Math.max(l.w / 2, 4) : l.w / 2;
+          const hitRy = l.kind === 'hole' ? Math.max(l.h / 2, 4) : l.h / 2;
+          const showFill = vMode === 'white_on_transparent' ? '#ffffff' : (fill === 'none' && !forExport ? 'rgba(0,0,0,0.001)' : fill);
+          const showStroke = vMode === 'white_on_transparent' ? (forExport ? '#e2e8f0' : '#94a3b8') : stroke;
+          return `<g data-layer-id="${l.id}" transform="${transform}" style="cursor:move;" pointer-events="all">
+            ${!forExport && l.kind === 'hole' ? `<ellipse cx="0" cy="0" rx="${hitR}" ry="${hitRy}" fill="rgba(0,0,0,0.001)" stroke="none" />` : ''}
+            <ellipse cx="0" cy="0" rx="${l.w / 2}" ry="${l.h / 2}" fill="${showFill}" stroke="${showStroke}" stroke-width="${strokeW}" ${dash} />
+          </g>`;
+        }
+        const pathD = getShapePathD(l);
+        const showFill = (vMode === 'white_on_transparent' && l.kind !== 'line') ? '#ffffff' : (fill === 'none' && !forExport ? 'rgba(0,0,0,0.001)' : fill);
+        const showStroke = vMode === 'white_on_transparent' ? (forExport ? '#e2e8f0' : '#94a3b8') : stroke;
+        return `<g data-layer-id="${l.id}" transform="${transform}" style="cursor:move;" pointer-events="all">
+          ${!forExport && l.kind === 'line' ? `<path d="${pathD}" fill="none" stroke="rgba(0,0,0,0.001)" stroke-width="8" />` : ''}
+          <path d="${pathD}" fill="${showFill}" stroke="${showStroke}" stroke-width="${strokeW}" ${dash} />
+        </g>`;
+      }).join('');
+
+      let bgLayerSvg = '';
+      if (!forExport) {
+        if (vMode === 'canva_mask') {
+          const maskItems = d.layers.filter(l => !['text', 'image', 'line'].includes(l.kind)).map(l => {
+            const tr = `translate(${l.x.toFixed(2)}, ${l.y.toFixed(2)}) rotate(${l.rot || 0})`;
+            if (l.kind === 'ellipse' || l.kind === 'hole') {
+              return `<ellipse transform="${tr}" cx="0" cy="0" rx="${l.w / 2}" ry="${l.h / 2}" fill="black" />`;
+            }
+            return `<path transform="${tr}" d="${getShapePathD(l)}" fill="black" />`;
+          }).join('');
+          bgLayerSvg = `<defs><mask id="desCanvaMask"><rect x="0" y="0" width="${A4_W_MM}" height="${A4_H_MM}" fill="white" />${maskItems}</mask></defs>
+            <rect x="0" y="0" width="${A4_W_MM}" height="${A4_H_MM}" fill="#ffffff" mask="url(#desCanvaMask)" pointer-events="none" />`;
+        } else if (vMode === 'outline_only') {
+          bgLayerSvg = `<rect x="0" y="0" width="${A4_W_MM}" height="${A4_H_MM}" fill="#ffffff" pointer-events="none" />`;
+        }
+      }
+
+      let handlesSvg = '';
+      if (!forExport && d.selectedId) {
+        const sel = d.layers.find(x => x.id === d.selectedId);
+        if (sel) {
+          const hw = (sel.w || 20) / 2;
+          const hh = (sel.h || 10) / 2;
+          const transform = `translate(${sel.x.toFixed(2)}, ${sel.y.toFixed(2)}) rotate(${sel.rot || 0})`;
+
+          if (d.editPointsMode && sel.kind === 'custom' && Array.isArray(sel.points)) {
+            const ptHandles = sel.points.map((p, idx) =>
+              `<circle data-point-idx="${idx}" cx="${p.x}" cy="${p.y}" r="2.2" fill="#0ea5e9" stroke="#ffffff" stroke-width="0.6" style="cursor:crosshair;" />`
+            ).join('');
+            handlesSvg = `<g transform="${transform}">${ptHandles}</g>`;
+          } else if (sel.kind !== 'text') {
+            handlesSvg = `<g transform="${transform}">
+              <rect x="${-hw}" y="${-hh}" width="${hw * 2}" height="${hh * 2}" fill="none" stroke="#7c3aed" stroke-width="0.4" stroke-dasharray="1.5,1.5" pointer-events="none" />
+              <line x1="0" y1="${-hh}" x2="0" y2="${-hh - 8}" stroke="#7c3aed" stroke-width="0.4" pointer-events="none" />
+              <circle data-handle="rot" cx="0" cy="${-hh - 8}" r="2.2" fill="#7c3aed" stroke="#ffffff" stroke-width="0.5" style="cursor:grab;" />
+              <rect data-handle="nw" x="${-hw - 1.8}" y="${-hh - 1.8}" width="3.6" height="3.6" rx="0.6" fill="#ffffff" stroke="#7c3aed" stroke-width="0.5" style="cursor:nwse-resize;" />
+              <rect data-handle="ne" x="${hw - 1.8}" y="${-hh - 1.8}" width="3.6" height="3.6" rx="0.6" fill="#ffffff" stroke="#7c3aed" stroke-width="0.5" style="cursor:nesw-resize;" />
+              <rect data-handle="se" x="${hw - 1.8}" y="${hh - 1.8}" width="3.6" height="3.6" rx="0.6" fill="#ffffff" stroke="#7c3aed" stroke-width="0.5" style="cursor:nwse-resize;" />
+              <rect data-handle="sw" x="${-hw - 1.8}" y="${hh - 1.8}" width="3.6" height="3.6" rx="0.6" fill="#ffffff" stroke="#7c3aed" stroke-width="0.5" style="cursor:nesw-resize;" />
+            </g>`;
+          }
+        }
+      }
+
+      if (forExport) {
+        return layersSvg;
+      }
+      svg.innerHTML = bgLayerSvg + layersSvg + handlesSvg;
+      renderDesignerLayersList();
+      syncDesignerInspector();
+    }
+
+    function syncDesignerInspector() {
+      const sel = state.designer.layers.find(x => x.id === state.designer.selectedId);
+      const label = document.getElementById('desSelectedLabel');
+      const hint = document.getElementById('desNoSelectionHint');
+      const body = document.getElementById('desInspectorBody');
+
+      if (!sel) {
+        label.textContent = 'لا يوجد تحديد';
+        hint.classList.remove('hidden');
+        body.classList.add('hidden');
+        return;
+      }
+
+      label.textContent = sel.name || sel.text || 'عنصر';
+      hint.classList.add('hidden');
+      body.classList.remove('hidden');
+
+      document.getElementById('inspX').value = +sel.x.toFixed(1);
+      document.getElementById('inspY').value = +sel.y.toFixed(1);
+      document.getElementById('inspRot').value = Math.round(sel.rot || 0);
+      document.getElementById('inspW').value = +(sel.w || sel.size || 20).toFixed(1);
+      document.getElementById('inspH').value = +(sel.h || sel.size || 20).toFixed(1);
+      document.getElementById('inspStrokeW').value = sel.strokeW ?? 0.45;
+      document.getElementById('inspRole').value = sel.role || 'cut';
+      document.getElementById('inspFill').value = sel.fill && sel.fill !== 'none' ? sel.fill : '#ffffff';
+      document.getElementById('inspStroke').value = sel.stroke || '#18181b';
+
+      document.getElementById('inspRectCorners').classList.toggle('hidden', sel.kind !== 'rect');
+      if (sel.kind === 'rect') {
+        document.getElementById('inspRtr').value = sel.rtr || 0;
+        document.getElementById('inspRtl').value = sel.rtl || 0;
+        document.getElementById('inspRbr').value = sel.rbr || 0;
+        document.getElementById('inspRbl').value = sel.rbl || 0;
+      }
+
+      document.getElementById('inspArchParts').classList.toggle('hidden', sel.kind !== 'arch');
+      if (sel.kind === 'arch') {
+        document.getElementById('inspArchCurve').value = sel.archCurve ?? 50;
+        document.getElementById('inspArchCurveVal').textContent = sel.archCurve ?? 50;
+      }
+
+      document.getElementById('inspTriParts').classList.toggle('hidden', sel.kind !== 'triangle');
+      if (sel.kind === 'triangle') {
+        document.getElementById('inspTriApex').value = sel.apex ?? 50;
+        document.getElementById('inspTriApexVal').textContent = sel.apex ?? 50;
+      }
+
+      document.getElementById('inspStarParts').classList.toggle('hidden', sel.kind !== 'star');
+      if (sel.kind === 'star') {
+        document.getElementById('inspStarPoints').value = sel.starPoints || 5;
+        document.getElementById('inspStarInner').value = sel.starInner ?? 45;
+      }
+
+      document.getElementById('inspTextParts').classList.toggle('hidden', sel.kind !== 'text');
+      if (sel.kind === 'text') {
+        document.getElementById('inspTextContent').value = sel.text || '';
+      }
+
+      const ptsBtn = document.getElementById('desTogglePointsBtn');
+      const canPoints = !['text', 'image'].includes(sel.kind);
+      ptsBtn.classList.toggle('hidden', !canPoints);
+      ptsBtn.classList.toggle('accent-soft-bg', state.designer.editPointsMode);
+    }
+
+    function renderDesignerLayersList() {
+      const wrap = document.getElementById('desLayersList');
+      wrap.innerHTML = '';
+      state.designer.layers.forEach(l => {
+        const isSel = l.id === state.designer.selectedId;
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between gap-2 p-2 rounded-xl border text-xs cursor-pointer ${isSel ? 'accent-soft-bg border-[var(--accent)] font-bold' : 'subtle-bg'}`;
+        row.innerHTML = `
+          <span class="truncate">${escapeHtml(l.name || (l.kind === 'text' ? l.text : 'عنصر'))}</span>
+          <div class="flex items-center gap-1 shrink-0">
+            <button data-layer-up="${l.id}" class="px-1.5 py-0.5 rounded surface border" title="أعلى">↑</button>
+            <button data-remove-layer="${l.id}" class="text-rose-500 px-1.5 py-0.5 font-bold">×</button>
+          </div>
+        `;
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('[data-remove-layer]') || e.target.closest('[data-layer-up]')) return;
+          state.designer.selectedId = l.id;
+          state.designer.editPointsMode = false;
+          renderDesigner();
+        });
+        wrap.appendChild(row);
+      });
+
+      wrap.querySelectorAll('[data-remove-layer]').forEach(b => {
+        b.addEventListener('click', () => {
+          state.designer.layers = state.designer.layers.filter(x => x.id !== b.dataset.removeLayer);
+          if (state.designer.selectedId === b.dataset.removeLayer) state.designer.selectedId = null;
+          renderDesigner();
+        });
+      });
+      wrap.querySelectorAll('[data-layer-up]').forEach(b => {
+        b.addEventListener('click', () => {
+          const idx = state.designer.layers.findIndex(x => x.id === b.dataset.layerUp);
+          if (idx >= 0 && idx < state.designer.layers.length - 1) {
+            const tmp = state.designer.layers[idx];
+            state.designer.layers[idx] = state.designer.layers[idx + 1];
+            state.designer.layers[idx + 1] = tmp;
+            renderDesigner();
+          }
+        });
+      });
+    }
+
+    function addDesignerShape(kind) {
+      pushDesignerHistory();
+      const id = 'shp-' + Date.now() + '-' + Math.floor(Math.random() * 100);
+      const defaults = {
+        rect: { kind: 'rect', name: 'مستطيل', w: 70, h: 45, rtl: 0, rtr: 0, rbr: 0, rbl: 0, role: 'cut', fill: 'none', stroke: '#18181b', strokeW: 0.45 },
+        ellipse: { kind: 'ellipse', name: 'دائرة / بيضاوي', w: 50, h: 50, role: 'cut', fill: 'none', stroke: '#18181b', strokeW: 0.45 },
+        arch: { kind: 'arch', name: 'قوس', w: 90, h: 110, archCurve: 50, role: 'cut', fill: 'none', stroke: '#18181b', strokeW: 0.45 },
+        triangle: { kind: 'triangle', name: 'مثلث', w: 60, h: 55, apex: 50, role: 'cut', fill: 'none', stroke: '#18181b', strokeW: 0.45 },
+        star: { kind: 'star', name: 'نجمة / مضلع', w: 50, h: 50, starPoints: 5, starInner: 45, role: 'cut', fill: 'none', stroke: '#18181b', strokeW: 0.45 },
+        hole: { kind: 'hole', name: 'ثقب 3 مم', w: 3, h: 3, role: 'hole', fill: 'none', stroke: '#ef4444', strokeW: 0.35 },
+        line: { kind: 'line', name: 'خط ثني / قص', w: 80, h: 2, role: 'fold', fill: 'none', stroke: '#0ea5e9', strokeW: 0.4 }
+      };
+      const item = Object.assign({ id, x: A4_W_MM / 2, y: A4_H_MM / 2, rot: 0 }, defaults[kind]);
+      state.designer.layers.push(item);
+      state.designer.selectedId = id;
+      state.designer.editPointsMode = false;
+      renderDesigner();
+    }
+
+    // Drag, Resize, Rotate & Point-Edit support on Designer SVG
+    (function setupDesignerDrag() {
+      const svg = document.getElementById('designerSvg');
+      let mode = null; // 'move' | 'resize' | 'rot' | 'point'
+      let targetHandle = null;
+      let pointIdx = null;
+      let startPt = null;
+      let origLayer = null;
+
+      const toSvgCoords = (evt) => {
+        const rect = svg.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * A4_W_MM,
+          y: ((clientY - rect.top) / rect.height) * A4_H_MM
+        };
+      };
+
+      const start = (e) => {
+        const ptEl = e.target.closest('[data-point-idx]');
+        const hEl = e.target.closest('[data-handle]');
+        const lEl = e.target.closest('[data-layer-id]');
+        startPt = toSvgCoords(e);
+
+        if (ptEl && state.designer.selectedId) {
+          pushDesignerHistory();
+          mode = 'point';
+          pointIdx = parseInt(ptEl.dataset.pointIdx, 10);
+          return;
+        }
+        if (hEl && state.designer.selectedId) {
+          const sel = state.designer.layers.find(x => x.id === state.designer.selectedId);
+          if (!sel) return;
+          targetHandle = hEl.dataset.handle;
+          pushDesignerHistory();
+          mode = targetHandle === 'rot' ? 'rot' : 'resize';
+          origLayer = JSON.parse(JSON.stringify(sel));
+          return;
+        }
+        if (lEl) {
+          state.designer.selectedId = lEl.dataset.layerId;
+          const sel = state.designer.layers.find(x => x.id === state.designer.selectedId);
+          origLayer = JSON.parse(JSON.stringify(sel));
+          pushDesignerHistory();
+          mode = 'move';
+          renderDesigner();
+          return;
+        }
+        if (e.target === svg) {
+          state.designer.selectedId = null;
+          state.designer.editPointsMode = false;
+          renderDesigner();
+        }
+      };
+
+      const move = (e) => {
+        if (!mode || !state.designer.selectedId) return;
+        e.preventDefault();
+        const pt = toSvgCoords(e);
+        const sel = state.designer.layers.find(x => x.id === state.designer.selectedId);
+        if (!sel) return;
+
+        if (mode === 'move') {
+          sel.x = Math.max(5, Math.min(A4_W_MM - 5, origLayer.x + (pt.x - startPt.x)));
+          sel.y = Math.max(5, Math.min(A4_H_MM - 5, origLayer.y + (pt.y - startPt.y)));
+        } else if (mode === 'rot') {
+          const ang = Math.atan2(pt.y - sel.y, pt.x - sel.x) * (180 / Math.PI) + 90;
+          sel.rot = Math.round(ang);
+        } else if (mode === 'resize') {
+          const dx = Math.abs(pt.x - sel.x) * 2;
+          const dy = Math.abs(pt.y - sel.y) * 2;
+          sel.w = Math.max(2, +dx.toFixed(1));
+          sel.h = Math.max(2, +dy.toFixed(1));
+          if (sel.kind === 'custom' && origLayer.points) {
+            const sx = sel.w / Math.max(1, origLayer.w);
+            const sy = sel.h / Math.max(1, origLayer.h);
+            sel.points = origLayer.points.map(p => ({ x: p.x * sx, y: p.y * sy }));
+          }
+        } else if (mode === 'point' && sel.points && sel.points[pointIdx]) {
+          const rad = -((sel.rot || 0) * Math.PI) / 180;
+          const rx = pt.x - sel.x, ry = pt.y - sel.y;
+          sel.points[pointIdx].x = rx * Math.cos(rad) - ry * Math.sin(rad);
+          sel.points[pointIdx].y = rx * Math.sin(rad) + ry * Math.cos(rad);
+        }
+        renderDesigner();
+      };
+
+      const end = () => { mode = null; targetHandle = null; pointIdx = null; };
+      svg.addEventListener('mousedown', start);
+      window.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      svg.addEventListener('touchstart', start, { passive: true });
+      window.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', end);
+    })();
+
+    // ==================== UI SYNC & EVENTS ====================
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function syncInputsFromState() {
+      const mul = state.unit === 'cm' ? 0.1 : 1;
+      document.getElementById('inpTopD').value = +(state.topD * mul).toFixed(2);
+      document.getElementById('inpBotD').value = +(state.botD * mul).toFixed(2);
+      document.getElementById('inpHeight').value = +(state.height * mul).toFixed(2);
+      document.getElementById('inpOverlap').value = +(state.overlap * mul).toFixed(2);
+      document.getElementById('inpTopGap').value = +(state.topGap * mul).toFixed(2);
+      document.getElementById('inpBotGap').value = +(state.botGap * mul).toFixed(2);
+      document.getElementById('inpCurveOffset').value = state.curveOffset;
+      document.getElementById('inpWhiteBleed').value = +(state.whiteBleed * mul).toFixed(2);
+      document.getElementById('inpPageMargin').value = state.pageMargin;
+      document.getElementById('inpLayoutMode').value = state.layoutMode;
+
+      document.querySelectorAll('.unit-label').forEach(el => {
+        el.textContent = state.unit === 'cm' ? 'سم' : 'مم';
+      });
+      document.querySelectorAll('.unit-btn').forEach(b => {
+        const active = b.dataset.unit === state.unit;
+        b.className = `unit-btn px-2.5 py-1 rounded-md ${active ? 'font-bold accent-bg' : 'font-semibold text-[var(--text-muted)]'}`;
+      });
+      document.querySelectorAll('.htype-btn').forEach(b => {
+        const active = b.dataset.htype === state.hType;
+        b.className = `htype-btn px-2 py-0.5 rounded ${active ? 'font-bold accent-bg' : 'font-semibold text-[var(--text-muted)]'}`;
+      });
+    }
+
+    function readInputsToState() {
+      const mul = state.unit === 'cm' ? 10 : 1;
+      state.topD = (parseFloat(document.getElementById('inpTopD').value) || 9) * mul;
+      state.botD = (parseFloat(document.getElementById('inpBotD').value) || 6) * mul;
+      state.height = (parseFloat(document.getElementById('inpHeight').value) || 11) * mul;
+      state.overlap = (parseFloat(document.getElementById('inpOverlap').value) || 0) * mul;
+      state.topGap = (parseFloat(document.getElementById('inpTopGap').value) || 0) * mul;
+      state.botGap = (parseFloat(document.getElementById('inpBotGap').value) || 0) * mul;
+      state.curveOffset = parseFloat(document.getElementById('inpCurveOffset').value) || 0;
+      state.whiteBleed = Math.max(0, (parseFloat(document.getElementById('inpWhiteBleed').value) || 0) * mul);
+      state.pageMargin = Math.max(2, parseFloat(document.getElementById('inpPageMargin').value) || 6);
+      state.layoutMode = document.getElementById('inpLayoutMode').value;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('#sidebarNav .nav-btn').forEach(b => {
+        if (b.dataset.tab === tabName) {
+          b.classList.add('active');
+          b.classList.remove('text-[var(--text-muted)]');
+        } else {
+          b.classList.remove('active');
+          b.classList.add('text-[var(--text-muted)]');
+        }
+      });
+      document.getElementById('mobileNavSelect').value = tabName;
+
+      if (tabName === 'saved') renderSavedTemplates();
+      if (tabName === 'advisor') renderAdvisor();
+      if (tabName === 'designer') renderDesigner();
+    }
+
+    function applySettings() {
+      const tm = state.settings.themeMode || (state.settings.dark ? 'dark' : 'royal');
+      document.documentElement.classList.toggle('dark', tm === 'dark');
+      document.documentElement.classList.toggle('light-theme', tm === 'light');
+      document.getElementById('themeLabel').textContent = tm === 'royal' ? 'الأزرق الملكي' : (tm === 'light' ? 'الوضع النهاري' : 'الوضع الليلي');
+      document.documentElement.style.setProperty('--font-family', state.settings.fontFamily);
+      document.documentElement.style.setProperty('--base-font-size', state.settings.fontSize);
+      document.documentElement.style.setProperty('--accent', state.settings.accent);
+      document.documentElement.style.setProperty('--accent-hover', state.settings.accentHover);
+      document.documentElement.style.setProperty('--accent-soft', state.settings.accent + '1f');
+      document.querySelectorAll('.brand-title').forEach(el => el.textContent = state.settings.brandName || 'أبعاد');
+      document.getElementById('setBrandName').value = state.settings.brandName;
+      document.getElementById('setFontFamily').value = state.settings.fontFamily;
+      document.getElementById('setFontSize').value = state.settings.fontSize;
+    }
+
+    // ==================== INITIALIZATION ====================
+    function init() {
+      loadStorage();
+      applySettings();
+      updateSavedBadge();
+
+      // Build oz presets
+      const presetsRow = document.getElementById('ozPresetsRow');
+      OZ_PRESETS.forEach(p => {
+        const b = document.createElement('button');
+        b.className = 'px-2.5 py-1.5 rounded-xl subtle-bg border text-xs font-bold hover:border-[var(--accent)] transition';
+        b.textContent = `${p.label} (${p.oz})`;
+        b.addEventListener('click', () => {
+          state.topD = p.topD * 10;
+          state.botD = p.botD * 10;
+          state.height = p.h * 10;
+          state.hType = 'slant';
+          syncInputsFromState();
+          renderCalculator();
+          showToast(`تم تعبئة مقاس ${p.label}`);
+        });
+        presetsRow.appendChild(b);
+      });
+
+      // Nav clicks
+      document.querySelectorAll('#sidebarNav .nav-btn').forEach(b => {
+        b.addEventListener('click', () => switchTab(b.dataset.tab));
+      });
+      document.getElementById('mobileNavSelect').addEventListener('change', e => switchTab(e.target.value));
+
+      // Theme buttons
+      const toggleTheme = () => {
+        const order = ['royal', 'light', 'dark'];
+        const cur = state.settings.themeMode || 'royal';
+        state.settings.themeMode = order[(order.indexOf(cur) + 1) % order.length];
+        state.settings.dark = state.settings.themeMode === 'dark';
+        applySettings();
+        saveSettingsStorage();
+      };
+      document.getElementById('desktopThemeBtn').addEventListener('click', toggleTheme);
+      document.getElementById('mobileThemeBtn').addEventListener('click', toggleTheme);
+
+      // Unit buttons
+      document.querySelectorAll('.unit-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.unit = b.dataset.unit;
+          syncInputsFromState();
+          renderCalculator();
+        });
+      });
+
+      // Height type buttons
+      document.querySelectorAll('.htype-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.hType = b.dataset.htype;
+          syncInputsFromState();
+          renderCalculator();
+        });
+      });
+
+      // Calculator inputs
+      ['inpTopD', 'inpBotD', 'inpHeight', 'inpOverlap', 'inpCurveOffset', 'inpTopGap', 'inpBotGap', 'inpWhiteBleed', 'inpPageMargin', 'inpLayoutMode'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          readInputsToState();
+          renderCalculator();
+        });
+      });
+
+      // PNG mode radios
+      document.querySelectorAll('input[name="pngMode"]').forEach(r => {
+        r.addEventListener('change', () => {
+          state.pngMode = r.value;
+          renderCalculator();
+        });
+      });
+
+      // Reset button
+      document.getElementById('resetCalcBtn').addEventListener('click', () => {
+        state.topD = 90; state.botD = 60; state.height = 110;
+        state.hType = 'slant'; state.overlap = 5; state.curveOffset = -2;
+        state.topGap = 0; state.botGap = 0; state.whiteBleed = 5; state.pageMargin = 6;
+        state.layoutMode = 'auto';
+        syncInputsFromState();
+        renderCalculator();
+        showToast('تمت إعادة الضبط للقيم الافتراضية');
+      });
+
+      // Save Modal
+      const modal = document.getElementById('saveModal');
+      document.getElementById('openSaveModalBtn').addEventListener('click', () => {
+        document.getElementById('saveTemplateName').value = '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      const closeModal = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+      document.getElementById('closeSaveModalBtn').addEventListener('click', closeModal);
+      document.getElementById('cancelSaveModalBtn').addEventListener('click', closeModal);
+      window._saveMode = 'cup';
+      document.getElementById('desSaveDesignBtn').addEventListener('click', () => {
+        window._saveMode = 'designer';
+        document.getElementById('saveTemplateName').value = '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      document.getElementById('confirmSaveModalBtn').addEventListener('click', () => {
+        const name = document.getElementById('saveTemplateName').value.trim();
+        if (!name) return showToast('يرجى كتابة اسم للقالب أولاً');
+        if (window._saveMode === 'designer') {
+          state.savedTemplates.unshift({
+            id: 'des-' + Date.now(),
+            isDesigner: true,
+            name,
+            layers: JSON.parse(JSON.stringify(state.designer.layers)),
+            viewMode: state.designer.viewMode || 'outline_only',
+            createdAt: new Date().toLocaleDateString('ar-SA')
+          });
+          window._saveMode = 'cup';
+        } else {
+          state.savedTemplates.unshift({
+            id: 'tpl-' + Date.now(),
+            isDesigner: false,
+            name,
+            topD: state.topD,
+            botD: state.botD,
+            height: state.height,
+            hType: state.hType,
+            overlap: state.overlap,
+            curveOffset: state.curveOffset,
+            topGap: state.topGap,
+            botGap: state.botGap,
+            pageMargin: state.pageMargin,
+            createdAt: new Date().toLocaleDateString('ar-SA')
+          });
+        }
+        saveTemplatesStorage();
+        closeModal();
+        showToast('تم حفظ القالب بنجاح');
+      });
+
+      // Saved search
+      document.getElementById('savedSearchInput').addEventListener('input', renderSavedTemplates);
+
+      // Advisor listeners
+      ['advCupType', 'advVolume', 'advMaterial'].forEach(id => {
+        document.getElementById(id).addEventListener('change', renderAdvisor);
+      });
+      document.getElementById('applyAdvisorBtn').addEventListener('click', () => {
+        if (!window._advisorSuggested) renderAdvisor();
+        const s = window._advisorSuggested;
+        state.topD = s.topD; state.botD = s.botD; state.height = s.height;
+        state.topGap = s.topGap; state.botGap = s.botGap;
+        state.hType = 'slant'; state.curveOffset = -2; state.overlap = 5;
+        syncInputsFromState();
+        switchTab('calculator');
+        renderCalculator();
+        showToast('تم تطبيق مقاس المستشار في الحاسبة');
+      });
+
+      // Designer listeners
+      document.querySelectorAll('[data-add-shape]').forEach(b => {
+        b.addEventListener('click', () => addDesignerShape(b.dataset.addShape));
+      });
+
+      document.getElementById('desPresetArchBtn').addEventListener('click', () => {
+        pushDesignerHistory();
+        const baseId = 'arch-' + Date.now();
+        state.designer.layers.push(
+          { id: baseId, kind: 'arch', name: 'قوس كوب', x: 105, y: 148.5, w: 120, h: 140, rot: 0, archCurve: 50, role: 'cut', fill: 'none', stroke: '#18181b', strokeW: 0.45 },
+          { id: baseId + '-h1', kind: 'hole', name: 'فتحة 3 مم (يمين)', x: 82.5, y: 105.5, w: 3, h: 3, rot: 0, role: 'hole', fill: 'none', stroke: '#ef4444', strokeW: 0.35 },
+          { id: baseId + '-h2', kind: 'hole', name: 'فتحة 3 مم (يسار)', x: 127.5, y: 105.5, w: 3, h: 3, rot: 0, role: 'hole', fill: 'none', stroke: '#ef4444', strokeW: 0.35 }
+        );
+        state.designer.selectedId = baseId;
+        renderDesigner();
+        showToast('تمت إضافة قوس الكوب بفتحتين 3 مم');
+      });
+
+      document.getElementById('desPresetCupBtn').addEventListener('click', () => {
+        pushDesignerHistory();
+        const geom = computeCupGeometry();
+        const cx = geom.w / 2, cy = geom.h / 2;
+        const pts = geom.points.map(p => ({ x: +(p.x - cx).toFixed(2), y: +(p.y - cy).toFixed(2) }));
+        const id = 'cup-tpl-' + Date.now();
+        state.designer.layers.push({
+          id,
+          kind: 'custom',
+          closed: true,
+          name: 'قالب الكوب الحالي',
+          x: A4_W_MM / 2,
+          y: A4_H_MM / 2,
+          w: +geom.w.toFixed(1),
+          h: +geom.h.toFixed(1),
+          rot: 0,
+          points: pts,
+          role: 'cut',
+          fill: 'none',
+          stroke: '#18181b',
+          strokeW: 0.45
+        });
+        state.designer.selectedId = id;
+        state.designer.editPointsMode = false;
+        renderDesigner();
+        showToast('تم إدراج قالب الكوب في المصمم الحر');
+      });
+
+      document.getElementById('desPresetEnvBtn').addEventListener('click', () => {
+        pushDesignerHistory();
+        const baseId = 'env-' + Date.now();
+        state.designer.layers.push(
+          { id: baseId + '-body', kind: 'rect', name: 'جسم الظرف', x: 105, y: 155, w: 120, h: 85, rot: 0, rtl: 0, rtr: 0, rbr: 4, rbl: 4, role: 'cut', fill: 'none', stroke: '#18181b', strokeW: 0.45 },
+          { id: baseId + '-fold', kind: 'line', name: 'خط طي الغطاء', x: 105, y: 112.5, w: 120, h: 2, rot: 0, role: 'fold', fill: 'none', stroke: '#0ea5e9', strokeW: 0.4 },
+          { id: baseId + '-flap', kind: 'triangle', name: 'غطاء الظرف', x: 105, y: 92.5, w: 120, h: 40, rot: 0, apex: 50, role: 'cut', fill: 'none', stroke: '#18181b', strokeW: 0.45 }
+        );
+        state.designer.selectedId = baseId + '-body';
+        renderDesigner();
+        showToast('تمت إضافة ظرف هدايا قابل للتعديل');
+      });
+
+      // Inspector live updates
+      const updateSelected = (fn) => {
+        const sel = state.designer.layers.find(x => x.id === state.designer.selectedId);
+        if (!sel) return;
+        fn(sel);
+        renderDesigner();
+      };
+
+      document.getElementById('inspX').addEventListener('input', e => updateSelected(s => s.x = parseFloat(e.target.value) || 0));
+      document.getElementById('inspY').addEventListener('input', e => updateSelected(s => s.y = parseFloat(e.target.value) || 0));
+      document.getElementById('inspRot').addEventListener('input', e => updateSelected(s => s.rot = parseFloat(e.target.value) || 0));
+      document.getElementById('inspW').addEventListener('input', e => updateSelected(s => {
+        const val = Math.max(1, parseFloat(e.target.value) || 10);
+        if (s.kind === 'text') s.size = val;
+        else s.w = val;
+      }));
+      document.getElementById('inspH').addEventListener('input', e => updateSelected(s => s.h = Math.max(1, parseFloat(e.target.value) || 10)));
+      document.getElementById('inspStrokeW').addEventListener('input', e => updateSelected(s => s.strokeW = Math.max(0, parseFloat(e.target.value) || 0)));
+
+      ['inspRtr', 'inspRtl', 'inspRbr', 'inspRbl'].forEach(id => {
+        const key = id.replace('insp', '').toLowerCase();
+        document.getElementById(id).addEventListener('input', e => updateSelected(s => s[key] = Math.max(0, parseFloat(e.target.value) || 0)));
+      });
+
+      document.getElementById('inspArchCurve').addEventListener('input', e => updateSelected(s => s.archCurve = parseFloat(e.target.value) || 50));
+      document.getElementById('inspTriApex').addEventListener('input', e => updateSelected(s => s.apex = parseFloat(e.target.value) || 50));
+      document.getElementById('inspStarPoints').addEventListener('input', e => updateSelected(s => s.starPoints = parseInt(e.target.value, 10) || 5));
+      document.getElementById('inspStarInner').addEventListener('input', e => updateSelected(s => s.starInner = parseFloat(e.target.value) || 45));
+      document.getElementById('inspTextContent').addEventListener('input', e => updateSelected(s => s.text = e.target.value));
+
+      document.getElementById('inspRole').addEventListener('change', e => updateSelected(s => {
+        s.role = e.target.value;
+        if (s.role === 'cut') { s.stroke = '#18181b'; s.fill = 'none'; }
+        else if (s.role === 'hole') { s.stroke = '#ef4444'; s.fill = 'none'; }
+        else if (s.role === 'fold') { s.stroke = '#0ea5e9'; s.fill = 'none'; }
+        else if (s.role === 'fill' && (!s.fill || s.fill === 'none')) { s.fill = '#e2e8f0'; }
+      }));
+      document.getElementById('inspFill').addEventListener('input', e => updateSelected(s => { s.role = 'fill'; s.fill = e.target.value; }));
+      document.getElementById('inspStroke').addEventListener('input', e => updateSelected(s => s.stroke = e.target.value));
+
+      document.getElementById('desTogglePointsBtn').addEventListener('click', () => {
+        const sel = state.designer.layers.find(x => x.id === state.designer.selectedId);
+        if (!sel) return;
+        if (sel.kind !== 'custom') convertShapeToEditablePoints(sel);
+        state.designer.editPointsMode = !state.designer.editPointsMode;
+        renderDesigner();
+      });
+
+      document.getElementById('desDuplicateBtn').addEventListener('click', () => {
+        pushDesignerHistory();
+        const sel = state.designer.layers.find(x => x.id === state.designer.selectedId);
+        if (!sel) return;
+        const copy = JSON.parse(JSON.stringify(sel));
+        copy.id = 'shp-' + Date.now();
+        copy.x += 10; copy.y += 10;
+        state.designer.layers.push(copy);
+        state.designer.selectedId = copy.id;
+        renderDesigner();
+      });
+
+      document.getElementById('desCenterBtn').addEventListener('click', () => updateSelected(s => { s.x = A4_W_MM / 2; s.y = A4_H_MM / 2; }));
+
+      document.getElementById('desDeleteSelBtn').addEventListener('click', () => {
+        pushDesignerHistory();
+        state.designer.layers = state.designer.layers.filter(x => x.id !== state.designer.selectedId);
+        state.designer.selectedId = null;
+        renderDesigner();
+      });
+
+      document.getElementById('desAddTextBtn').addEventListener('click', () => {
+        const txt = document.getElementById('desTextInput').value.trim();
+        if (!txt) return showToast('اكتبي عبارة أولاً');
+        const id = 'txt-' + Date.now();
+        state.designer.layers.push({
+          id,
+          kind: 'text',
+          name: txt,
+          x: A4_W_MM / 2,
+          y: A4_H_MM / 2,
+          rot: 0,
+          text: txt,
+          color: document.getElementById('desTextColor').value,
+          size: parseFloat(document.getElementById('desTextSize').value) || 10
+        });
+        state.designer.selectedId = id;
+        document.getElementById('desTextInput').value = '';
+        renderDesigner();
+      });
+
+      document.getElementById('desImageUpload').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const id = 'img-' + Date.now();
+          state.designer.layers.push({
+            id,
+            kind: 'image',
+            name: 'صورة مستوردة',
+            x: A4_W_MM / 2,
+            y: A4_H_MM / 2,
+            rot: 0,
+            src: ev.target.result,
+            w: 60,
+            h: 60
+          });
+          state.designer.selectedId = id;
+          renderDesigner();
+          showToast('تم استيراد الصورة إلى التصميم');
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('desClearLayersBtn').addEventListener('click', () => {
+        pushDesignerHistory();
+        state.designer.layers = [];
+        state.designer.selectedId = null;
+        renderDesigner();
+      });
+
+      document.getElementById('desExportSvgBtn').addEventListener('click', () => {
+        const cleanInner = renderDesigner(true);
+        const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">${cleanInner}</svg>`;
+        downloadBlob(new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' }), 'abaad_designer_A4.svg');
+        showToast('تم تصدير ملف التصميم SVG');
+      });
+
+      document.getElementById('desUndoBtn').addEventListener('click', undoDesigner);
+      window.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !document.getElementById('tab-designer').classList.contains('hidden')) {
+          e.preventDefault();
+          undoDesigner();
+        }
+      });
+
+      document.querySelectorAll('.des-mode-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.designer.viewMode = b.dataset.desMode;
+          document.querySelectorAll('.des-mode-btn').forEach(x => {
+            const act = x.dataset.desMode === state.designer.viewMode;
+            x.className = `des-mode-btn flex-1 py-1.5 px-2 rounded-lg ${act ? 'font-bold accent-bg' : 'font-semibold text-[var(--text-muted)]'}`;
+          });
+          renderDesigner();
+        });
+      });
+
+      document.getElementById('desExportPngBtn').addEventListener('click', () => {
+        const mode = state.designer.viewMode || 'outline_only';
+        if (mode === 'outline_only') {
+          const cleanInner = renderDesigner(true);
+          const svgData = `<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297">${cleanInner}</svg>`;
+          const img = new Image();
+          const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(svgBlob);
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = DPI_300_W;
+            canvas.height = DPI_300_H;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, DPI_300_W, DPI_300_H);
+            ctx.drawImage(img, 0, 0, DPI_300_W, DPI_300_H);
+            URL.revokeObjectURL(url);
+            canvas.toBlob(b => {
+              downloadBlob(b, 'abaad_designer_300dpi.png');
+              showToast('تم تصدير التصميم PNG بدقة 300 DPI');
+            }, 'image/png');
+          };
+          img.src = url;
+          return;
+        }
+
+        // Canva mask or white_on_transparent for all shapes in Designer
+        const canvas = document.createElement('canvas');
+        canvas.width = DPI_300_W;
+        canvas.height = DPI_300_H;
+        const ctx = canvas.getContext('2d');
+        const scale = DPI_300_W / A4_W_MM;
+        ctx.save();
+        ctx.scale(scale, scale);
+
+        if (mode === 'canva_mask') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, A4_W_MM, A4_H_MM);
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.fillStyle = '#000000';
+        } else {
+          ctx.fillStyle = '#ffffff';
+        }
+
+        state.designer.layers.forEach(l => {
+          if (l.kind === 'text' || l.kind === 'image' || l.kind === 'line') return;
+          ctx.save();
+          ctx.translate(l.x, l.y);
+          ctx.rotate(((l.rot || 0) * Math.PI) / 180);
+          if (l.kind === 'ellipse' || l.kind === 'hole') {
+            ctx.beginPath();
+            ctx.ellipse(0, 0, l.w / 2, l.h / 2, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            const path = new Path2D(getShapePathD(l));
+            ctx.fill(path);
+          }
+          ctx.restore();
+        });
+        ctx.restore();
+
+        canvas.toBlob(b => {
+          downloadBlob(b, `abaad_designer_${mode}_300dpi.png`);
+          showToast('تم تصدير القالب PNG بدقة 300 DPI');
+        }, 'image/png');
+      });
+
+      // Settings listeners
+      document.getElementById('setBrandName').addEventListener('input', e => {
+        state.settings.brandName = e.target.value;
+        applySettings(); saveSettingsStorage();
+      });
+      document.getElementById('setFontFamily').addEventListener('change', e => {
+        state.settings.fontFamily = e.target.value;
+        applySettings(); saveSettingsStorage();
+      });
+      document.getElementById('setFontSize').addEventListener('change', e => {
+        state.settings.fontSize = e.target.value;
+        applySettings(); saveSettingsStorage();
+      });
+      document.querySelectorAll('#accentPalette button').forEach(b => {
+        b.addEventListener('click', () => {
+          state.settings.accent = b.dataset.color;
+          state.settings.accentHover = b.dataset.hover;
+          applySettings(); saveSettingsStorage();
+        });
+      });
+
+      syncInputsFromState();
+      renderCalculator();
+      lucide.createIcons();
+    }
+
+    // ==================== PWA MANIFEST & INSTALL HANDLER ====================
+    let deferredInstallPrompt = null;
+    try {
+      const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%237c3aed'/%3E%3Cpath d='M58 58h76l-10 86H68L58 58z' fill='none' stroke='white' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M48 58h96M82 36h28l-6 22' fill='none' stroke='white' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E";
+      const manifestObj = {
+        name: 'أبعاد — قوالب الأكواب والتصميم',
+        short_name: 'أبعاد',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#f6f7fb',
+        theme_color: '#7c3aed',
+        icons: [{ src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' }]
+      };
+      const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      const mLink = document.createElement('link');
+      mLink.rel = 'manifest';
+      mLink.href = URL.createObjectURL(mBlob);
+      document.head.appendChild(mLink);
+    } catch (e) {}
+
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(() => { deferredInstallPrompt = null; });
+        return;
+      }
+      const m = document.getElementById('installModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      init();
+      document.getElementById('installAppBtn').addEventListener('click', triggerInstallApp);
+      document.getElementById('mobileInstallBtn').addEventListener('click', triggerInstallApp);
+      const closeInst = () => {
+        const m = document.getElementById('installModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      };
+      document.getElementById('closeInstallModalBtn').addEventListener('click', closeInst);
+      document.getElementById('okInstallModalBtn').addEventListener('click', closeInst);
+    });
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch((err) => console.warn('SW failed', err));
+      });
+    }
+  </script>
+</body>
+</html>
