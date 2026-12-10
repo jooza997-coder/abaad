@@ -883,6 +883,16 @@
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
+                <label class="block text-xs font-semibold mb-1">ميل الطرف العلوي (ملم)</label>
+                <input id="inpTiltTop" type="number" min="0" step="1" value="21" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">ميل الطرف الجانبي (ملم)</label>
+                <input id="inpTiltSide" type="number" min="0" step="1" value="11" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
                 <label class="block text-xs font-semibold mb-1">العرض (ملم)</label>
                 <input id="inpCardW" type="number" min="20" step="1" value="140" class="w-full subtle-bg border rounded-xl px-3 py-2 text-sm font-bold outline-none focus:ring-2 focus:ring-[var(--accent)]" />
               </div>
@@ -2755,10 +2765,19 @@ ${shapes}
       ? `M${x + r} ${y} H${x + w - r} A${r} ${r} 0 0 1 ${x + w} ${y + r} V${y + h - r} A${r} ${r} 0 0 1 ${x + w - r} ${y + h} H${x + r} A${r} ${r} 0 0 1 ${x} ${y + h - r} V${y + r} A${r} ${r} 0 0 1 ${x + r} ${y} Z`
       : `M${x} ${y} H${x + w} V${y + h} H${x} Z`;
 
+    // زخرفة دانتيل: مجموعة معيّنات صغيرة تُقص في أعلى الكرت
+    const cardDiamonds = (w, h) => {
+      const out = [], d = 3;
+      const xs = [0.12, 0.2, 0.28, 0.36, 0.64, 0.72, 0.8, 0.88].map(f => f * w);
+      const ys = [0.06, 0.14, 0.22].map(f => f * h);
+      for (const y of ys) for (const x of xs) out.push(`M${x} ${y - d} L${x + d} ${y} L${x} ${y + d} L${x - d} ${y} Z`);
+      return out;
+    };
+
     const CARD_CATEGORIES = [
       { key: 'cards', label: 'كروت وبطاقات', icon: 'rectangle-horizontal', shapes: ['bifold', 'frame', 'plain'] },
       { key: 'boxes', label: 'علب وتوزيعات', icon: 'box', shapes: ['tuck'] },
-      { key: 'envelopes', label: 'أظرف ولافات', icon: 'mail', shapes: ['envelope'] },
+      { key: 'envelopes', label: 'أظرف ولافات', icon: 'mail', shapes: ['envelope', 'ribbon', 'flapcard'] },
       { key: 'bags', label: 'أكياس وستيكرات', icon: 'shopping-bag', shapes: ['sticker'] }
     ];
 
@@ -2784,6 +2803,23 @@ ${shapes}
         cut: (w, h) => { const f = h * 0.42; return [`M0 0 L${w / 2} ${f} L${w} 0 V${h} H0 Z`]; },
         fold: (w, h) => { const f = h * 0.42; return [`M0 0 L${w / 2} ${f} L${w} 0`]; }
       },
+      flapcard: {
+        label: 'ظرف بأطراف ولسان', icon: 'mail', foldable: false,
+        bounds: (w, h) => { const s = cardState.tiltSide, T = h * 0.45; return [-s, 0, w + s + 8, h + 2 * T]; },
+        cut: (w, h) => {
+          const s = cardState.tiltSide, T = h * 0.45, tt = cardState.tiltTop;
+          return [
+            `M${tt} 0 H${w - tt} L${w} ${T} L${w + s} ${T + h * 0.15} V${T + h * 0.85} L${w} ${T + h} L${w - tt} ${2 * T + h} H${tt} L0 ${T + h} L${-s} ${T + h * 0.85} V${T + h * 0.15} L0 ${T} Z`,
+            `M${w + s} ${T + h * 0.35} H${w + s + 8} V${T + h * 0.65} H${w + s}`
+          ];
+        },
+        fold: (w, h) => { const T = h * 0.45; return [`M0 ${T} H${w}`, `M0 ${T + h} H${w}`, `M0 ${T} V${T + h}`, `M${w} ${T} V${T + h}`]; }
+      },
+      ribbon: {
+        label: 'ظرف بشريط', icon: 'mail', foldable: false,
+        cut: (w, h) => [...CARD_SHAPES.envelope.cut(w, h), cardRect(w * 0.5 - 12, h * 0.5 - 1.5, 24, 3, 1.5)],
+        fold: (w, h) => CARD_SHAPES.envelope.fold(w, h)
+      },
       tuck: {
         label: 'علبة طي', icon: 'box', foldable: false,
         cut: (w, h, r) => [cardRect(0, 0, w, h, r), `M${w} ${h * 0.2} H${w + 8} V${h * 0.8} H${w} Z`],
@@ -2804,7 +2840,7 @@ ${shapes}
     const CARD_FOLD_LABELS = { none: 'بدون طي', center: 'ثنائي من المنتصف', thirds: 'ثلاثي' };
     const CARD_CORNER_LABELS = { sharp: 'زوايا قائمة', round: 'زوايا دائرية' };
 
-    const cardState = { cat: 'cards', shape: 'bifold', w: 140, h: 140, paper: 'cotton', fold: 'center', corner: 'sharp', hfold: false, inner: false, tab: false, text: '' };
+    const cardState = { cat: 'cards', shape: 'bifold', w: 140, h: 140, paper: 'cotton', fold: 'center', corner: 'sharp', hfold: false, inner: false, tab: false, lace: false, tiltTop: 21, tiltSide: 11, text: '' };
     const cardLayers = { fold: true, design: false, bleed: false };
     const cardHistory = { undo: [], redo: [] };
     let cardZoom = 1;
@@ -2844,10 +2880,18 @@ ${shapes}
       document.getElementById('selCardPaper').value = cardState.paper;
       document.getElementById('selCardFold').value = cardState.fold;
       document.getElementById('selCardCorner').value = cardState.corner;
+      document.getElementById('inpTiltTop').value = cardState.tiltTop;
+      document.getElementById('inpTiltSide').value = cardState.tiltSide;
     }
 
     function cardRadius() {
       return cardState.corner === 'round' ? 6 : 0;
+    }
+
+    function cardBounds() {
+      const { w, h } = cardState;
+      const g = CARD_SHAPES[cardState.shape];
+      return g.bounds ? g.bounds(w, h) : [0, 0, w, h];
     }
 
     function cardGeometry() {
@@ -2857,6 +2901,7 @@ ${shapes}
       const cut = g.cut(w, h, r);
       if (cardState.inner) cut.push(cardRect(w * 0.15, h * 0.15, w * 0.7, h * 0.7, 4));
       if (cardState.tab) cut.push(`M${w} ${h * 0.3} H${w + 10} V${h * 0.7} H${w} Z`);
+      if (cardState.lace) cut.push(...cardDiamonds(w, h));
       let fold = cardLayers.fold ? g.fold(w, h, cardState.fold) : [];
       if (cardState.hfold) fold = fold.concat([`M0 ${h / 2} H${w}`]);
       return { cut, fold };
@@ -2884,6 +2929,12 @@ ${shapes}
         });
       });
 
+      [['inpTiltTop', 'tiltTop'], ['inpTiltSide', 'tiltSide']].forEach(([id, key]) => {
+        document.getElementById(id).addEventListener('change', () => {
+          const v = parseFloat(document.getElementById(id).value);
+          if (v >= 0) commitCard(() => { cardState[key] = v; });
+        });
+      });
       document.getElementById('cardUndoBtn').addEventListener('click', cardUndo);
       document.getElementById('cardRedoBtn').addEventListener('click', cardRedo);
       document.getElementById('cardZoomInBtn').addEventListener('click', () => { cardZoom = Math.min(2, +(cardZoom + 0.1).toFixed(2)); renderCardEditor(); });
@@ -2949,6 +3000,7 @@ ${shapes}
 
       // Canvas: cut lines, fold lines, optional layers
       const geo = cardGeometry();
+      const vb = cardBounds();
       const cut = geo.cut.map(d => `<path d="${d}" fill="none" stroke="#1c1c1c" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join('');
       const fold = geo.fold.map(d => `<path d="${d}" fill="none" stroke="#a77d50" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`).join('');
       const design = cardLayers.design ? `<path d="${cardRect(5, 5, w - 10, h - 10, 0)}" fill="none" stroke="#8a7f6e" stroke-width="0.8" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>` : '';
@@ -2958,11 +3010,11 @@ ${shapes}
           <line x1="-9" y1="0" x2="-9" y2="${h}" stroke="#1c1c1c" stroke-width="0.6" vector-effect="non-scaling-stroke"/>` : '';
 
       document.getElementById('cardPreview').innerHTML = `
-        <svg viewBox="-14 -14 ${w + 28} ${h + 28}" class="w-full h-auto" style="display:block">
+        <svg viewBox="${vb[0] - 14} ${vb[1] - 14} ${vb[2] - vb[0] + 28} ${vb[3] - vb[1] + 28}" class="w-full h-auto" style="display:block">
           ${bleed}${design}${fold}${cut}${ruler}
           ${cardState.text ? `<text x="${w / 2}" y="${h / 2}" text-anchor="middle" dominant-baseline="middle" font-size="10" fill="#1c1c1c">${escapeHtml(cardState.text)}</text>` : ''}
-          <text x="${w / 2}" y="-5" text-anchor="middle" font-size="6" fill="#1c1c1c">${w} ملم</text>
-          <text x="${w + 5}" y="${h / 2}" text-anchor="middle" font-size="6" fill="#1c1c1c" transform="rotate(90 ${w + 5} ${h / 2})">${h} ملم</text>
+          <text x="${w / 2}" y="${vb[1] - 5}" text-anchor="middle" font-size="6" fill="#1c1c1c">${w} ملم</text>
+          <text x="${vb[2] + 5}" y="${(vb[1] + vb[3]) / 2}" text-anchor="middle" font-size="6" fill="#1c1c1c" transform="rotate(90 ${vb[2] + 5} ${(vb[1] + vb[3]) / 2})">${h} ملم</text>
         </svg>`;
       document.getElementById('cardPreview').style.zoom = cardZoom;
       document.getElementById('cardZoomVal').textContent = `${Math.round(cardZoom * 100)}%`;
@@ -2972,6 +3024,7 @@ ${shapes}
         { key: 'inner', label: 'قص داخلي وزخرفة', icon: 'scissors', on: cardState.inner },
         { key: 'tab', label: 'إضافة لسان إغلاق', icon: 'corner-up-right', on: cardState.tab },
         { key: 'text', label: cardState.text ? `نص: ${cardState.text}` : 'إضافة نص', icon: 'type', on: !!cardState.text },
+        { key: 'lace', label: 'زخرفة دانتيل', icon: 'sparkles', on: cardState.lace },
         { key: 'ruler', label: 'مسطرة وأبعاد', icon: 'ruler', on: cardRuler }
       ];
       document.getElementById('cardTools').innerHTML = tools.map(t => `
@@ -3014,12 +3067,13 @@ ${shapes}
 
     function exportCardSvg() {
       const { w, h } = cardState;
-      if (w > A4_W_MM - 2 || h > A4_H_MM - 2) {
+      const vb = cardBounds(); const bw = vb[2] - vb[0], bh = vb[3] - vb[1];
+      if (bw > A4_W_MM - 2 || bh > A4_H_MM - 2) {
         showToast('القالب أكبر من ورقة A4، قلل المقاس');
         return;
       }
       const geo = cardGeometry();
-      const x = (A4_W_MM - w) / 2, y = (A4_H_MM - h) / 2;
+      const x = A4_W_MM / 2 - (vb[0] + vb[2]) / 2, y = A4_H_MM / 2 - (vb[1] + vb[3]) / 2;
       const paths = cardGeometry().cut.map(d => `<path d="${d}" fill="none" stroke="#000000" stroke-width="0.25" />`).join('\n');
       const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
